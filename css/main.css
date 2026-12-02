@@ -1156,3 +1156,20 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .doc-list li::before { background: var(--hotwire); }
 .back svg { color: var(--hotwire); }
 .nav a:hover, .hero__cue:hover { color: var(--hotwire); }
+
+/* Explainer videos on project pages */
+.explainer-wrap { padding-bottom: 0; }
+.explainer__body { grid-column: 5 / span 8; max-width: none; }
+.explainer__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+}
+.explainer__meta { margin-top: 12px; color: var(--soft); font-size: var(--type-small); }
+@media (max-width: 859px) {
+  .explainer__body { grid-column: 1 / -1; }
+}
