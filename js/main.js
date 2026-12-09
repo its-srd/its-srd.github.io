@@ -181,7 +181,7 @@
     })
       .to('.hero__text, .hero__cue', { opacity: 0, y: -40, duration: 0.3 }, 0)
       .to(flowLayers, { yPercent: -9, duration: 1 }, 0)
-      .to('.hero__exit', { opacity: 1, duration: 0.8 }, 0.15);
+      .to('.hero__exit', { opacity: 1, duration: 0.85 }, 0.15);
   }
 
   /* Lead sentence in About: words come up to full strength as they are read. */
@@ -256,8 +256,14 @@
         },
         defaults: { ease: 'power2.out' }
       });
+      /* The first folder is already in place when the section arrives, so the Projects link
+         never lands on an empty stage. The others slide in over it. */
+      const settled = [0];
       folders.forEach(function (f, i) {
-        tl.fromTo(f, { y: function () { return window.innerHeight; } }, { y: 0, duration: 1 }, i * 1.25);
+        if (i === 0) return;
+        const at = 0.3 + (i - 1) * 1.25;
+        tl.fromTo(f, { y: function () { return window.innerHeight; } }, { y: 0, duration: 1 }, at);
+        settled[i] = at + 1;
       });
       tl.to(lead, { opacity: 0, y: -24, duration: 0.5, ease: 'none' }, 0.8);
       tl.to({}, { duration: 0.8 });
@@ -267,7 +273,7 @@
       folders.forEach(function (f, i) {
         const fn = function () {
           const st = tl.scrollTrigger;
-          const at = st.start + (st.end - st.start) * (((i * 1.25) + 1) / tl.duration());
+          const at = st.start + (st.end - st.start) * (settled[i] / tl.duration());
           if (window.scrollY < at) {
             if (lenis) lenis.scrollTo(at, { duration: 1 });
             else window.scrollTo(0, at);

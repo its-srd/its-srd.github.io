@@ -125,7 +125,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 
 /* Hero */
 .hero { position: relative; height: 100svh; background: var(--tunnel); }
-.has-motion .hero { height: 190vh; }
+.has-motion .hero { height: 150vh; }
 .hero__stage {
   position: sticky;
   top: 0;
@@ -164,8 +164,8 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   font-size: var(--type-subhead);
   color: rgba(230, 236, 238, 0.82);
 }
-.has-motion .hero__name { animation: rise 1.9s 1.5s var(--ease) both; }
-.has-motion .hero__role { animation: rise 1.9s 1.85s var(--ease) both; }
+.has-motion .hero__name { animation: rise 1.4s 0.2s var(--ease) both; }
+.has-motion .hero__role { animation: rise 1.4s 0.4s var(--ease) both; }
 
 .hero__cue {
   position: absolute;
@@ -178,7 +178,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   padding: 6px 0;
 }
 .hero__cue:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.has-motion .hero__cue { animation: fade 1.6s 3s ease backwards; }
+.has-motion .hero__cue { animation: fade 1.2s 1.2s ease backwards; }
 
 /* The flow dissolves into the same tunnel colour that the rest of the page uses. */
 .hero__exit {
@@ -200,10 +200,14 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 /* Information sections */
 .info {
   position: relative;
-  padding: clamp(96px, 16vh, 180px) var(--gutter) 0;
+  padding: clamp(64px, 10vh, 128px) var(--gutter) 0;
   background: var(--tunnel);
   overflow: clip;
 }
+/* Education, Skills and Achievements follow the projects; Education carries its own top space. */
+.info--after { padding-top: 0; }
+/* About rises over the last of the fading flow, so leaving the tunnel never shows an empty screen. */
+.has-motion .info:not(.info--after) { margin-top: -25vh; z-index: 5; background: transparent; }
 
 .section-title {
   font-family: var(--serif);
@@ -524,7 +528,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 
 /* Pinned stage on larger screens, plain stack everywhere else. */
 @media (min-width: 860px) {
-  .has-motion .folders { height: 560vh; padding: 0; }
+  .has-motion .folders { height: 460vh; padding: 0; }
   .has-motion .folders__stage {
     position: sticky;
     top: 0;
@@ -1127,6 +1131,8 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   .folder:hover .folder__sheet { transform: none; }
   .hero__cue { display: none; }
   .nav__links { gap: 16px; }
+  /* Section links stop below the nav, not under it. */
+  .folders, .contact { scroll-margin-top: 64px; }
   .embed iframe { height: 1800px; }
 }
 
