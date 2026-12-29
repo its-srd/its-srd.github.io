@@ -26,7 +26,8 @@ window.buildStage = function (stage, extend) {
     const from = parseFloat(step.dataset.from);
     const to = parseFloat(step.dataset.to);
     if (from > 0) tl.fromTo(step, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.05, ease: 'power1.out' }, from);
-    if (to < 1) tl.to(step, { opacity: 0, y: -10, duration: 0.04 }, to);
+    /* Gone before the next caption starts 0.02 later, so two never overlap. */
+    if (to < 1) tl.to(step, { opacity: 0, y: -10, duration: 0.02 }, to);
   });
   if (extend) extend(tl);
   tl.to({}, { duration: 0.001 }, 1);

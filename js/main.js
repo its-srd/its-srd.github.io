@@ -131,16 +131,6 @@
     if (lenis) lenis.start();
   });
 
-  /* A stacked folder taller than a short screen stops higher up, so all of it can be read. */
-  if (window.ResizeObserver) {
-    const heights = new ResizeObserver(function (entries) {
-      entries.forEach(function (e) {
-        e.target.style.setProperty('--h', e.target.getBoundingClientRect().height + 'px');
-      });
-    });
-    document.querySelectorAll('.folders .folder').forEach(function (f) { heights.observe(f); });
-  }
-
   /* The replay frame takes the height of its content, so it never scrolls inside the page. */
   const replay = document.querySelector('.embed iframe');
   if (replay) {
@@ -249,7 +239,7 @@
     const lead = section.querySelector('.folders__lead');
     const mm = gsap.matchMedia();
 
-    mm.add('(min-width: 860px)', function () {
+    mm.add('(min-width: 860px) and (min-height: 500px)', function () {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.7, invalidateOnRefresh: true

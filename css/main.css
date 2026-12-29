@@ -425,7 +425,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   display: block;
   color: var(--fg);
   text-decoration: none;
-  margin-top: -14px;
+  margin-top: 28px;
   perspective: 1800px;
   outline: none;
 }
@@ -460,7 +460,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   inset: 40px 0 0 0;
   background: var(--stock);
   filter: brightness(0.82);
-  border-radius: 0 10px 0 0;
+  border-radius: 0 10px 8px 8px;
 }
 
 .folder__sheet {
@@ -480,7 +480,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   min-height: 330px;
   padding: clamp(26px, 3.4vw, 48px);
   background: var(--stock);
-  border-radius: 8px 8px 0 0;
+  border-radius: 8px;
   box-shadow: 0 -10px 34px rgba(4, 11, 16, 0.42);
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -515,19 +515,11 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .folder__art--photo { opacity: 1; }
 .folder__art--photo img { width: 100%; height: auto; border-radius: 4px; }
 
-/* Hover only where a pointer can hover: on touch it would stick after a tap. */
-@media (hover: hover) {
-  .folder:hover .folder__lift { transform: translateY(-14vh); }
-  .folder:last-child:hover .folder__lift { transform: translateY(-3vh); }
-  .folder:hover .folder__sheet { transform: translateY(-26px); }
-}
-.folder:focus-visible .folder__lift { transform: translateY(-14vh); }
-.folder:last-child:focus-visible .folder__lift { transform: translateY(-3vh); }
-.folder:focus-visible .folder__sheet { transform: translateY(-26px); }
 .folder:focus-visible .folder__front { outline: 2px solid var(--fg); outline-offset: -8px; }
 
-/* Pinned stage on larger screens, plain stack everywhere else. */
-@media (min-width: 860px) {
+/* Pinned stage on larger screens. Everywhere else, phones on their side included, the folders are a
+   plain list, so nothing slides over text that is being read. Same query as the timeline in main.js. */
+@media (min-width: 860px) and (min-height: 500px) {
   .has-motion .folders { height: 460vh; padding: 0; }
   .has-motion .folders__stage {
     position: sticky;
@@ -559,6 +551,17 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   .has-motion .folder__front { height: calc(100% - 16px + 18vh); min-height: 0; }
   .has-motion .folder__back, .has-motion .folder__sheet { bottom: -18vh; }
   .has-motion .folder__open { bottom: calc(18vh + clamp(22px, 3.4vh, 36px)); }
+
+  /* A folder lifts only out of the stack. In the plain list it would cover the one above. */
+  .has-motion .folder:focus-visible .folder__lift { transform: translateY(-14vh); }
+  .has-motion .folder:last-child:focus-visible .folder__lift { transform: translateY(-3vh); }
+  .has-motion .folder:focus-visible .folder__sheet { transform: translateY(-26px); }
+}
+/* Hover only where a pointer can hover: on touch it would stick after a tap. */
+@media (min-width: 860px) and (min-height: 500px) and (hover: hover) {
+  .has-motion .folder:hover .folder__lift { transform: translateY(-14vh); }
+  .has-motion .folder:last-child:hover .folder__lift { transform: translateY(-3vh); }
+  .has-motion .folder:hover .folder__sheet { transform: translateY(-26px); }
 }
 
 /* Contact */
@@ -1120,15 +1123,9 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   .doc--photos .schematic { display: none; }
   .loop-steps { display: block; counter-reset: step; }
   .loop-steps li { padding: 14px 0; border-top: 1px solid var(--rule); }
-  .folder { position: sticky; top: min(calc(58px + var(--i, 0) * 34px), calc(100svh - var(--h, 0px) - 12px)); }
-  .folder__front { grid-template-columns: 1fr; min-height: 66svh; align-content: start; }
+  .folder.folder { --tab-x: 0%; }
+  .folder__front { grid-template-columns: 1fr; min-height: 0; }
   .folder__art { max-width: 300px; }
-  .folder__tab { min-width: 0; padding: 10px 11px 0; font-size: var(--type-label); }
-  .folder--formula { --tab-x: 24%; }
-  .folder--caltec { --tab-x: 53%; }
-  .folder--lap { --tab-x: 81%; }
-  .folder:hover .folder__lift { transform: none; }
-  .folder:hover .folder__sheet { transform: none; }
   .hero__cue { display: none; }
   .nav__links { gap: 16px; }
   /* Section links stop below the nav, not under it. */
