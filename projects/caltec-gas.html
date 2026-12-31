@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caltec gas jet pump, Soham Dhage</title>
+<meta name="description" content="A compressible CFD study of a gas driven jet pump, delivered by a two person team for Caltec Production Solutions.">
+<meta name="theme-color" content="#0F1E28">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://its-srd.github.io/projects/caltec-gas.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Caltec gas jet pump, Soham Dhage">
+<meta property="og:description" content="A compressible CFD study of a gas driven jet pump, delivered by a two person team for Caltec Production Solutions.">
+<meta property="og:url" content="https://its-srd.github.io/projects/caltec-gas.html">
+<meta property="og:image" content="https://its-srd.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<nav class="nav nav--stay" aria-label="Main">
+  <a class="back" href="../index.html#projects">
+    <svg viewBox="0 0 20 12" width="20" height="12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 6H1.5M6.5 1L1.5 6L6.5 11"/></svg>
+    Back to projects
+  </a>
+  <div class="nav__links"><a href="../index.html">Soham Dhage</a></div>
+</nav>
+
+<header class="doc-head doc-head--gas">
+  <p class="doc-kicker">Caltec gas jet pump</p>
+  <h1 class="doc-title">CFD study of a gas driven jet pump</h1>
+  <p class="doc-context">CFD engineer in a two person team for Caltec Production Solutions Ltd. My part was the simulation set up, solving, post processing and results. November to early December 2026. Completed and delivered.</p>
+</header>
+
+<main class="doc">
+  <div class="doc-row">
+    <h2 class="doc-row__label">Objective</h2>
+    <div class="doc-row__body">
+      <p>Caltec wanted to check its jet pump design against CFD before relying on it. The question was whether high pressure gas could draw in a low pressure gas stream and deliver the mixture at the required flow and outlet pressure, at the design point and away from it.</p>
+      <p>My <a href="caltec.html">first Caltec study</a> was a water driven pump handling liquid and gas. Here everything is gas, the jet is supersonic and the flow is compressible, so the models and meshes were new.</p>
+    </div>
+  </div>
+
+</main>
+
+<section class="stage stage--jet" aria-label="How a gas driven jet pump works">
+  <div class="stage__pin">
+    <div class="jet">
+      <canvas class="jet__flow" aria-hidden="true"></canvas>
+      <svg class="jet__sketch" viewBox="0 0 1000 420" role="img" aria-labelledby="jet-title" fill="none">
+        <title id="jet-title">Generic cutaway sketch of a gas driven jet pump. High pressure gas enters from the left, passes through a nozzle that narrows and then widens, and leaves as a fast jet. Low pressure gas is drawn in from a side tee above. The two mix along a straight tube, then slow down through a two stage diffuser and leave on the right.</title>
+          <path class="jet__edge draw" pathLength="1" d="M254 74V156C254 164 250 168 242 168H214C208 168 206 172 206 178V186C206 192 202 196 196 196H54" data-at="0" data-dur="0.08"/>
+          <path class="jet__wall draw" pathLength="1" d="M254 74V156C254 164 250 168 242 168H214C208 168 206 172 206 178V186C206 192 202 196 196 196H54" data-at="0" data-dur="0.08"/>
+          <path class="jet__edge draw" pathLength="1" d="M326 74V156C326 164 330 168 338 168H372C400 168 415 200 446 205H640L780 194L900 168" data-at="0.01" data-dur="0.12"/>
+          <path class="jet__wall draw" pathLength="1" d="M326 74V156C326 164 330 168 338 168H372C400 168 415 200 446 205H640L780 194L900 168" data-at="0.01" data-dur="0.12"/>
+          <path class="jet__edge draw" pathLength="1" d="M54 264H196C202 264 206 268 206 274V282C206 288 208 292 214 292H372C400 292 415 260 446 255H640L780 266L900 292" data-at="0.01" data-dur="0.12"/>
+          <path class="jet__wall draw" pathLength="1" d="M54 264H196C202 264 206 268 206 274V282C206 288 208 292 214 292H372C400 292 415 260 446 255H640L780 266L900 292" data-at="0.01" data-dur="0.12"/>
+          <path class="jet__flange" d="M206 201C240 203 262 219 290 223.5L350 218V211C312 210 280 200 244 188H206Z" data-at=".07" data-dur=".05"/>
+          <path class="jet__flange" d="M206 259C240 257 262 241 290 236.5L350 242V249C312 250 280 260 244 272H206Z" data-at=".07" data-dur=".05"/>
+          <rect class="jet__flange" x="40" y="172" width="16" height="116" rx="1.5" data-at=".1" data-dur=".03"/>
+          <rect class="jet__flange" x="198" y="60" width="184" height="16" rx="1.5" data-at=".1" data-dur=".03"/>
+          <rect class="jet__flange" x="898" y="144" width="16" height="172" rx="1.5" data-at=".12" data-dur=".03"/>
+          <path class="sk sk--leader" d="M330 345L330 249" data-at=".12" data-dur=".03"/>
+          <path class="sk sk--leader" d="M543 170L543 205" data-at=".12" data-dur=".03"/>
+          <path class="sk sk--leader" d="M780 315L780 266" data-at=".12" data-dur=".03"/>
+      </svg>
+      <span class="tag tag--hp" style="left:0;top:31%" data-at=".2"><i class="tag__dot tag__dot--water"></i>High pressure gas</span>
+      <span class="tag" style="left:39.5%;top:5%" data-at=".45"><i class="tag__dot tag__dot--gas"></i>Low pressure gas</span>
+      <span class="tag tag--mid" style="left:33%;top:82.5%" data-at=".12">Nozzle</span>
+      <span class="tag tag--mid" style="left:54.3%;top:35%" data-at=".12">Mixing tube</span>
+      <span class="tag tag--mid" style="left:78%;top:75.5%" data-at=".12">Two stage diffuser</span>
+      <span class="tag tag--end" style="right:0;top:19%" data-at=".82">Mixed gas out</span>
+    </div>
+    <div class="stage__steps">
+      <p class="stage__step" data-from="0" data-to=".16">A gas driven jet pump has no moving parts. This generic sketch illustrates the operating principle. It is not a CFD result and does not represent the client's geometry.</p>
+      <p class="stage__step" data-from=".18" data-to=".41">High pressure motive gas accelerates through the nozzle. It chokes at the narrowest point, then expands and leaves as a supersonic jet.</p>
+      <p class="stage__step" data-from=".43" data-to=".58">The fast jet lowers the pressure in the chamber around it, which draws the low pressure suction gas in through the side tee.</p>
+      <p class="stage__step" data-from=".6" data-to=".78">The two streams mix along the straight tube, where most of the pressure is recovered.</p>
+      <p class="stage__step" data-from=".8" data-to="1">The two stage diffuser slows the mixture and recovers more pressure before the outlet.</p>
+    </div>
+  </div>
+</section>
+
+<div class="doc">
+  <div class="doc-row">
+    <h2 class="doc-row__label">Cases</h2>
+    <div class="doc-row__body">
+      <p>Eight tasks from the client, covered by six types of run.</p>
+      <dl class="spec spec--text">
+        <div><dt>Motive nozzle only</dt><dd>Does the nozzle pass the design motive flow?</dd></div>
+        <div><dt>Suction side closed</dt><dd>Can the suction pressure reach zero gauge or lower?</dd></div>
+        <div><dt>Design point</dt><dd>What suction pressure gives the design suction flow?</dd></div>
+        <div><dt>Motive gas shut off</dt><dd>Does suction gas flow through with only a small pressure push?</dd></div>
+        <div><dt>Suction flow doubled</dt><dd>What suction pressure is needed?</dd></div>
+        <div><dt>Off design pressures</dt><dd>What motive flow passes, and what suction pressure results?</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Methodology</h2>
+    <div class="doc-row__body">
+      <ol class="flowline" aria-label="Workflow"><li>CAD</li><li>Mesh</li><li>Fluent set up</li><li>Solve</li><li>Python post processing</li><li>Checks</li><li>Delivery</li></ol>
+      <ul class="doc-list">
+        <li>Set up and ran all of my own simulations in ANSYS Fluent, about 15 runs across the eight tasks. The CAD was a joint effort.</li>
+        <li>Used a 3D compressible model with ideal gas, the energy equation, species transport to track the two gas streams, and k omega SST turbulence.</li>
+        <li>Worked in stages: the nozzle alone, then the full pump with suction closed, then suction open. Each case started from the converged flow of the one before.</li>
+        <li>Found backflow at the outlet boundary, so I extended the outlet pipe, remeshed with about 60% more cells and reran the key cases.</li>
+        <li>Automated most of the post processing in Python with PyFluent, so every task had the same contours, line plots and convergence checks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">The hardest problem</h2>
+    <div class="doc-row__body">
+      <p>At the design point, my base mesh drew in about <u>38% less</u> suction gas than the design figure. The client's technical reviewer flagged it.</p>
+      <p>I listed the possible causes and tested them in turn. Changing the turbulence model moved the suction flow by only about 10%, so that was not the main cause. The longer outlet removed the backflow but did not close the gap. That left mesh resolution as the most likely cause.</p>
+      <p>My teammate's finer mesh model was used for the design point in the final delivery. My models were used for the cases where the change between conditions mattered most.</p>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Results</h2>
+    <div class="doc-row__body">
+      <ul class="doc-list">
+        <li><strong>Motive gas shut off:</strong> suction gas flowed through at about <u>300%</u> of the design suction flow on a very small pressure push. A hand calculation agreed <u>within about 1%</u>.</li>
+        <li><strong>Diffuser behaviour:</strong> the steady result showed the flow separating on one side only. My transient run showed the separation switching between the top and bottom of the pipe, which answered a question from the reviewer.</li>
+        <li><strong>Suction side closed:</strong> the jet pulled the suction chamber below atmospheric pressure, so the answer to the client's question was yes.</li>
+        <li><strong>Nozzle only:</strong> motive flow within <u>2.4%</u> of the design value, with a supersonic jet at the exit.</li>
+        <li><strong>Off design:</strong> one large pressure step had reversed the motive flow. I replaced it with a gradual ramp and the case converged. Suction pressure fell by about <u>20%</u> compared with my design point run.</li>
+        <li><strong>Design point, from my teammate's model:</strong> motive flow within 0.2% and outlet flow within 0.3% of the design figures.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Verification</h2>
+    <div class="doc-row__body">
+      <p>The motive off case had the most checks. Besides the hand calculation, the transient average was within <u>1.7%</u> of the steady result and my second, finer mesh agreed within <u>1.6%</u>. The mass imbalance was 0.02% on the off design case and 0.12% on the doubled flow case. A second script recomputed the headline numbers to within 0.5%.</p>
+      <p>All comparisons are with the client's calculated design data, not physical test data.</p>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Limitations</h2>
+    <div class="doc-row__body">
+      <ul class="doc-list">
+        <li>No formal mesh independence study was done, and y plus was not documented.</li>
+        <li>The gas was treated as ideal with constant specific heat, so real gas cooling is not captured. The predicted outlet temperature is higher than the client's figure.</li>
+        <li>Gas viscosity was a team decision, not a value taken directly from the data sheet.</li>
+        <li>Steady runs hold the diffuser separation on one side, so transient runs are needed to see its real behaviour.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Outcome</h2>
+    <div class="doc-row__body">
+      <p>We delivered results and plots for all eight tasks, the native Fluent files, the transient video and a short presentation. Seven tasks were on time. The off design case followed six days later, with the reviewer's agreement, so that I could fix its convergence first.</p>
+      <p>The client's initial feedback was positive. Its own verification of the results is still under way.</p>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">What I learned</h2>
+    <div class="doc-row__body">
+      <ul class="doc-list">
+        <li>Supersonic cases need careful starting fields and gradual boundary changes. One large jump can reverse the flow.</li>
+        <li>A hand calculation and a second independent model are the quickest way to trust or reject a CFD number.</li>
+        <li>A steady result can hide unsteady flow. A short transient run settled the question.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<a class="next next--lap" href="one-lap.html">
+  <span class="next__tab">One Lap</span>
+  <span class="next__body">
+    <span class="next__hint">Next folder</span>
+    <span class="next__title">Telemetry analysis of the 0.077&nbsp;s pole margin at Monza</span>
+  </span>
+</a>
+<footer class="doc-foot doc-foot--lap">
+  <a href="../index.html#projects">All projects</a>
+  <a href="../assets/Soham_Dhage_CV.pdf" type="application/pdf">CV (PDF)</a>
+  <a href="mailto:sohamdhage751@gmail.com">sohamdhage751@gmail.com</a>
+</footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/stage.js"></script>
+<script src="../js/caltec-gas.js"></script>
+</body>
+</html>

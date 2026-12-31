@@ -98,11 +98,11 @@
 
     const run = function () {
       const tl = gsap.timeline({ onComplete: function () { window.location.href = link.href; } });
-      tl.to(layer, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.95, ease: 'power3.inOut' }, 0);
-      tl.to(clone, { opacity: 0, duration: 0.38, ease: 'power1.out' }, 0);
+      tl.to(layer, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.7, ease: 'power3.inOut' }, 0);
+      tl.to(clone, { opacity: 0, duration: 0.28, ease: 'power1.out' }, 0);
       if (photo) {
-        tl.to(layer, { backgroundColor: 'rgb(15, 30, 40)', duration: 0.5, ease: 'none' }, 0.1);
-        tl.to(photo, { opacity: 1, duration: 0.6, ease: 'power1.inOut' }, 0.12);
+        tl.to(layer, { backgroundColor: 'rgb(15, 30, 40)', duration: 0.38, ease: 'none' }, 0.07);
+        tl.to(photo, { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, 0.09);
       }
     };
     /* A photo that is not ready yet gets a moment to decode, without making the click feel slow. */
@@ -155,23 +155,20 @@
 
   /* On phones scroll-linked motion stays close behind the finger. */
   const phone = window.innerWidth < 860;
-  const follow = function (s) { return phone ? 0.25 : s; };
+  const follow = phone ? 0.25 : 0.6;
 
-  /* Leaving the tunnel */
+  /* Leaving the tunnel: the whole scene scrolls away at the page's own pace while the flow dims,
+     with About directly behind it, so there is never an empty screen between the two. */
   if (hero) {
-    const flowLayers = ['.hero__canvas', '.hero__car', '.hero__still'];
-    gsap.timeline({
+    gsap.fromTo('.hero__exit', { opacity: 0 }, {
+      opacity: 0.75, ease: 'none',
       scrollTrigger: {
-        trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true,
+        trigger: hero, start: 'top top', end: 'bottom top', scrub: true,
         onUpdate: function (st) {
           if (window.FlowHero) window.FlowHero.setScrollPaused(st.progress > (phone ? 0.6 : 0.97));
         }
-      },
-      defaults: { ease: 'none' }
-    })
-      .to('.hero__text, .hero__cue', { opacity: 0, y: -40, duration: 0.3 }, 0)
-      .to(flowLayers, { yPercent: -9, duration: 1 }, 0)
-      .to('.hero__exit', { opacity: 1, duration: 0.85 }, 0.15);
+      }
+    });
   }
 
   /* Lead sentence in About: words come up to full strength as they are read. */
@@ -187,9 +184,9 @@
       el.appendChild(document.createTextNode(' '));
       return s;
     });
-    gsap.fromTo(spans, { opacity: 0.18 }, {
+    gsap.fromTo(spans, { opacity: 0.6 }, {
       opacity: 1, ease: 'none', stagger: 0.1,
-      scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 52%', scrub: follow(0.6) }
+      scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 55%', scrub: follow }
     });
   });
 
@@ -198,7 +195,7 @@
   if (contraction) {
     gsap.fromTo(contraction, { clipPath: 'inset(0 100% 0 0)' }, {
       clipPath: 'inset(0 0% 0 0)', ease: 'none',
-      scrollTrigger: { trigger: contraction, start: 'top 92%', end: 'top 48%', scrub: follow(0.8) }
+      scrollTrigger: { trigger: contraction, start: 'top 92%', end: 'top 48%', scrub: follow }
     });
   }
 
@@ -207,7 +204,7 @@
   if (climb) {
     const points = climb.querySelectorAll('.climb__point');
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: climb, start: 'top 85%', end: 'top 42%', scrub: follow(0.8) },
+      scrollTrigger: { trigger: climb, start: 'top 85%', end: 'top 42%', scrub: follow },
       defaults: { ease: 'none' }
     });
     tl.fromTo('.climb__line', { clipPath: 'inset(-4% 94% -4% 0)' }, { clipPath: 'inset(-4% 28% -4% 0)', duration: 1 }, 0);
@@ -217,17 +214,17 @@
   }
 
   /* Skills rows drift with the scroll, alternating direction. */
-  const drift = window.innerWidth < 860 ? 16 : 46;
+  const drift = phone ? 16 : 28;
   document.querySelectorAll('[data-drift]').forEach(function (el, i) {
     gsap.fromTo(el, { x: i % 2 ? drift : -drift }, {
       x: 0, ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 55%', scrub: follow(0.8) }
+      scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 60%', scrub: follow }
     });
   });
 
   document.querySelectorAll('[data-rise]').forEach(function (el) {
     gsap.from(el, {
-      y: 26, opacity: 0, duration: 1.3, ease: 'power3.out',
+      y: 20, opacity: 0, duration: 0.7, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 90%', once: true }
     });
   });
@@ -294,7 +291,7 @@
     gsap.matchMedia().add('(min-width: 860px)', function () {
       const track = events.querySelector('.events__track');
       gsap.timeline({
-        scrollTrigger: { trigger: events, start: 'top top', end: 'bottom bottom', scrub: 0.7, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: events, start: 'top top', end: 'bottom bottom', scrub: follow, invalidateOnRefresh: true },
         defaults: { ease: 'none' }
       })
         .to(track, { x: function () { return window.innerWidth - track.scrollWidth; }, duration: 1 }, 0)
@@ -306,7 +303,7 @@
   const next = document.querySelector('.next');
   if (next) {
     gsap.from(next, {
-      y: 110, duration: 1.4, ease: 'power3.out',
+      y: 60, duration: 0.7, ease: 'power3.out',
       scrollTrigger: { trigger: next, start: 'top 100%', once: true }
     });
   }

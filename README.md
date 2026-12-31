@@ -20,6 +20,9 @@ Then open http://localhost:8000.
 | `projects/*.html` | One page per folder |
 | `css/main.css` | All styling. Colours and fonts are at the top |
 | `js/main.js` | Smooth scroll, the exit from the tunnel, reveals, folder stack |
+| `js/stage.js` | Pinned scroll figures and their progress line |
+| `js/caltec.js`, `js/caltec-gas.js` | The moving flow in the two Caltec sketches |
+| `js/plots.js` | Result charts that draw in on scroll (static SVG in the project pages) |
 | `js/flow/` | The live solver: `solver.js`, `shaders.js`, and the car outline in `car-shape.js` |
 | `assets/vendor/` | GSAP 3.12.5, ScrollTrigger and Lenis 1.1.13 |
 | `assets/projects/` | Project images |

@@ -152,8 +152,38 @@
 
   if (!hasMotion) return;
 
-  buildStage(document.querySelector('.stage--suction'), function (tl) {
-    tl.fromTo(flow, { strength: 0 }, { strength: 1, duration: 0.22, ease: 'power1.inOut' }, 0.46);
+  buildStage(document.querySelector('.stage--suction'), function (tl, pos) {
+    tl.fromTo(flow, { strength: 0 }, { strength: 1, duration: 0.22, ease: 'power1.inOut' }, pos(0.46));
+  });
+
+  /* Five simulated ride heights. Each picture fades over the one before, and the readings change
+     with it: only simulated cases are named, nothing in between. */
+  const ride = document.querySelector('.stage--ride');
+  buildStage(ride, function (tl, pos) {
+    const RIDE = [[10, 1.96, 11], [20, 1.81, 19], [30, 1.65, 26], [40, 1.43, 32], [50, 1.25, 38]];
+    const FULL = [50, 2, 40];
+    const cases = ride.querySelectorAll('.ride__case');
+    const bars = ['height', 'ratio', 'flow'].map(function (n) { return ride.querySelector('[data-bar="' + n + '"]'); });
+    const reads = ['height', 'ratio', 'flow'].map(function (n) { return ride.querySelector('[data-read="' + n + '"]'); });
+    const DUR = 0.07;
+    const moments = [0.16, 0.34, 0.52, 0.7].map(function (at) { return pos(0.3) - 0.3 + at; });
+    gsap.set(bars, { scaleX: function (i) { return RIDE[0][i] / FULL[i]; } });
+    moments.forEach(function (at, n) {
+      tl.fromTo(cases[n + 1], { opacity: 0 }, { opacity: 1, duration: DUR }, at);
+      bars.forEach(function (bar, i) {
+        tl.fromTo(bar, { scaleX: RIDE[n][i] / FULL[i] }, { scaleX: RIDE[n + 1][i] / FULL[i], duration: DUR, immediateRender: false }, at);
+      });
+    });
+    let shown = 0;
+    tl.eventCallback('onUpdate', function () {
+      const t = tl.time();
+      const n = moments.filter(function (at) { return t > at + DUR / 2; }).length;
+      if (n === shown) return;
+      shown = n;
+      reads[0].textContent = RIDE[n][0] + ' mm';
+      reads[1].textContent = RIDE[n][1].toFixed(2);
+      reads[2].textContent = RIDE[n][2] + ' kg/s';
+    });
   });
   buildStage(document.querySelector('.stage--unet'));
 })();

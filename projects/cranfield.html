@@ -129,11 +129,56 @@
     <div class="doc-row">
       <h2 class="doc-row__label">Results</h2>
       <div class="doc-row__body">
-        <p>The 21 kPa design point produced <u>about 37.9 kN</u> of downforce, <u>9.6% above</u> the 34.6 kN target. The best-performing configuration had a ride height of <u>about 20 mm</u> and a skirt clearance of <u>about 10 mm</u>.</p>
+        <p>The 21 kPa design point produced <u>about 37.9 kN</u> of downforce, <u>9.6% above</u> the 34.6 kN target. The optimal configuration had a ride height of <u>about 20 mm</u> and a skirt clearance of <u>about 10 mm</u>.</p>
         <p>Increasing either clearance allowed air to leak around the skirts and weakened the suction pocket, showing that effective sealing is critical to inverted adhesion.</p>
       </div>
     </div>
 
+  <figure class="plot-fig" data-plot>
+    <h3 class="plot__title">Downforce against suction</h3>
+    <p class="plot__unit">Downforce, kN</p>
+    <div class="plot" role="img" aria-label="Downforce rises from about 31.9 kN at 18 kPa of suction to 37.9 kN at 21 kPa. It passes the 34.6 kN target between 19 and 19.5 kPa.">
+      <svg class="plot__grid" viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 350.0H1000M0 250.0H1000M0 150.0H1000M0 50.0H1000"/></svg>
+      <svg class="plot__target" viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 219.0H1000"/></svg>
+      <svg class="plot__curve plot__curve--main" viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M71.4 357.5L214.3 257.5L357.1 258.0L500.0 198.0L642.9 174.5L785.7 73.5L928.6 53.0"/></svg>
+      <i class="plot__dot" data-x="0.071" style="left:7.14%;bottom:10.63%"></i><i class="plot__dot" data-x="0.214" style="left:21.43%;bottom:35.63%"></i><i class="plot__dot" data-x="0.357" style="left:35.71%;bottom:35.50%"></i><i class="plot__dot" data-x="0.500" style="left:50.00%;bottom:50.50%"></i><i class="plot__dot" data-x="0.643" style="left:64.29%;bottom:56.37%"></i><i class="plot__dot" data-x="0.786" style="left:78.57%;bottom:81.63%"></i><i class="plot__dot" data-x="0.929" style="left:92.86%;bottom:86.75%"></i>
+      <span class="plot__y" style="bottom:12.50%">32</span><span class="plot__y" style="bottom:37.50%">34</span><span class="plot__y" style="bottom:62.50%">36</span><span class="plot__y" style="bottom:87.50%">38</span>
+      <span class="plot__x" style="left:7.14%">18</span><span class="plot__x" style="left:35.71%">19</span><span class="plot__x" style="left:64.29%">20</span><span class="plot__x" style="left:92.86%">21</span>
+      <span class="plot__note" style="left:1%;bottom:45.25%">34.6 kN target</span>
+      <span class="plot__note plot__note--end" data-x=".93" style="right:8.64%;bottom:88.12%"><u>37.9 kN</u></span>
+    </div>
+    <p class="plot__axis">Suction, kPa</p>
+    <figcaption>Seven simulated suction levels, from the thesis poster.</figcaption>
+  </figure>
+  </section>
+</div>
+
+<section class="stage stage--ride" aria-label="How ride height changes the suction pocket">
+    <div class="stage__pin">
+      <div class="ride">
+        <ol class="ride__cases">
+          <li class="ride__case"><img src="../assets/projects/cranfield/ride/ride-10.webp" alt="" width="967" height="400" loading="lazy" decoding="async"><p class="ride__text">10 mm ride height: downforce to weight ratio about 1.96, mass flow about 11 kg/s.</p></li>
+          <li class="ride__case"><img src="../assets/projects/cranfield/ride/ride-20.webp" alt="" width="967" height="400" loading="lazy" decoding="async"><p class="ride__text">20 mm ride height: downforce to weight ratio about 1.81, mass flow about 19 kg/s.</p></li>
+          <li class="ride__case"><img src="../assets/projects/cranfield/ride/ride-30.webp" alt="" width="967" height="400" loading="lazy" decoding="async"><p class="ride__text">30 mm ride height: downforce to weight ratio about 1.65, mass flow about 26 kg/s.</p></li>
+          <li class="ride__case"><img src="../assets/projects/cranfield/ride/ride-40.webp" alt="" width="967" height="400" loading="lazy" decoding="async"><p class="ride__text">40 mm ride height: downforce to weight ratio about 1.43, mass flow about 32 kg/s.</p></li>
+          <li class="ride__case"><img src="../assets/projects/cranfield/ride/ride-50.webp" alt="" width="967" height="400" loading="lazy" decoding="async"><p class="ride__text">50 mm ride height: downforce to weight ratio about 1.25, mass flow about 38 kg/s.</p></li>
+        </ol>
+        <div class="ride__read" aria-hidden="true">
+          <div class="ride__row"><span>Ride height</span><b class="ride__bar"><i data-bar="height"></i></b><span class="ride__value" data-read="height">10 mm</span></div>
+          <div class="ride__row"><span>Downforce to weight</span><b class="ride__bar"><i data-bar="ratio"></i><em style="left:90.5%"></em></b><span class="ride__value" data-read="ratio">1.96</span></div>
+          <div class="ride__row"><span>Mass flow</span><b class="ride__bar"><i data-bar="flow"></i></b><span class="ride__value" data-read="flow">11 kg/s</span></div>
+        </div>
+      </div>
+      <div class="stage__steps">
+        <p class="stage__step" data-from="0" data-to=".3">Pressure on the underside of the car, from the Fluent cases. The orange ellipse is the suction pocket.</p>
+        <p class="stage__step" data-from=".32" data-to=".66">As ride height increases, air leaks in around the skirts and the pocket breaks up. The mark on the second bar is the target ratio of about 1.81, and 20 mm sits right on it.</p>
+        <p class="stage__step" data-from=".68" data-to="1">At 50 mm the ratio has fallen to about 1.25, below the target, while the fans have to move over three times as much air. Readings are taken from the poster chart.</p>
+      </div>
+    </div>
+</section>
+
+<div class="doc doc--even">
+  <section aria-label="Fan system, verification and poster">
     <div class="doc-row">
       <h2 class="doc-row__label">Fan system</h2>
       <div class="doc-row__body">
@@ -382,6 +427,7 @@
 <script src="../assets/vendor/lenis.min.js"></script>
 <script src="../js/main.js"></script>
 <script src="../js/stage.js"></script>
+<script src="../js/plots.js"></script>
 <script src="../js/cranfield.js"></script>
 </body>
 </html>

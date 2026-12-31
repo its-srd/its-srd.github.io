@@ -238,9 +238,9 @@
     if (visible && !was) { last = performance.now(); requestAnimationFrame(frame); }
   }).observe(canvas);
 
-  buildStage(document.querySelector('.stage--jet'), function (tl) {
-    tl.fromTo(front, { water: 0 }, { water: 1, duration: 0.24, ease: 'power1.inOut' }, 0.18);
-    tl.fromTo(front, { gas: 0 }, { gas: 1, duration: 0.12, ease: 'power1.inOut' }, 0.44);
-    tl.fromTo(front, { mix: 0 }, { mix: 1, duration: 0.3, ease: 'power1.inOut' }, 0.6);
+  buildStage(document.querySelector('.stage--jet'), function (tl, pos) {
+    tl.fromTo(front, { water: 0 }, { water: 1, duration: 0.24, ease: 'power1.inOut' }, pos(0.18));
+    tl.fromTo(front, { gas: 0 }, { gas: 1, duration: 0.12, ease: 'power1.inOut' }, pos(0.44));
+    tl.fromTo(front, { mix: 0 }, { mix: 1, duration: 0.3, ease: 'power1.inOut' }, pos(0.6));
   });
 })();
