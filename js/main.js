@@ -78,7 +78,7 @@
 
     const clone = from.cloneNode(true);
     clone.classList.add('folder-opening__from');
-    clone.style.cssText = 'left:' + rect.left + 'px;top:' + rect.top + 'px;width:' + rect.width + 'px;height:' + rect.height + 'px;background:' + stock;
+    clone.style.cssText = 'left:' + rect.left + 'px;top:' + rect.top + 'px;width:' + rect.width + 'px;height:' + rect.height + 'px;background-color:' + stock;
     layer.appendChild(clone);
 
     let photo = null;
@@ -101,7 +101,7 @@
       tl.to(layer, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.7, ease: 'power3.inOut' }, 0);
       tl.to(clone, { opacity: 0, duration: 0.28, ease: 'power1.out' }, 0);
       if (photo) {
-        tl.to(layer, { backgroundColor: 'rgb(15, 30, 40)', duration: 0.38, ease: 'none' }, 0.07);
+        tl.to(layer, { backgroundColor: 'rgb(10, 20, 27)', duration: 0.38, ease: 'none' }, 0.07);
         tl.to(photo, { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, 0.09);
       }
     };
@@ -184,7 +184,7 @@
       el.appendChild(document.createTextNode(' '));
       return s;
     });
-    gsap.fromTo(spans, { opacity: 0.6 }, {
+    gsap.fromTo(spans, { opacity: 0.42 }, {
       opacity: 1, ease: 'none', stagger: 0.1,
       scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 55%', scrub: follow }
     });
@@ -207,24 +207,29 @@
       scrollTrigger: { trigger: climb, start: 'top 85%', end: 'top 42%', scrub: follow },
       defaults: { ease: 'none' }
     });
-    tl.fromTo('.climb__line', { clipPath: 'inset(-4% 94% -4% 0)' }, { clipPath: 'inset(-4% 28% -4% 0)', duration: 1 }, 0);
+    tl.fromTo('.climb__line', { clipPath: 'inset(-4% 100% -4% 0)' }, { clipPath: 'inset(-4% 28% -4% 0)', duration: 1 }, 0);
     [0, 0.5, 0.86].forEach(function (at, i) {
       tl.fromTo(points[i], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.14 }, at);
     });
   }
 
-  /* Skills rows drift with the scroll, alternating direction. */
-  const drift = phone ? 16 : 28;
-  document.querySelectorAll('[data-drift]').forEach(function (el, i) {
-    gsap.fromTo(el, { x: i % 2 ? drift : -drift }, {
-      x: 0, ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 60%', scrub: follow }
-    });
+  /* Skills: each rule draws across and its row follows. */
+  document.querySelectorAll('[data-row]').forEach(function (el) {
+    gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 92%', once: true } })
+      .fromTo(el, { '--drawn': 0 }, { '--drawn': 1, duration: 1.1, ease: 'expo.out' }, 0)
+      .from(el.children, { y: 14, opacity: 0, duration: 0.8, stagger: 0.07, ease: 'expo.out' }, 0.08);
   });
 
-  document.querySelectorAll('[data-rise]').forEach(function (el) {
+  /* Section titles are uncovered from below their own baseline; everything else rises a little. */
+  document.querySelectorAll('.section-title, .doc__part-title, .contact__line').forEach(function (el) {
+    gsap.fromTo(el, { yPercent: 40, clipPath: 'inset(-10% -4% 100% -4%)' }, {
+      yPercent: 0, clipPath: 'inset(-10% -4% -30% -4%)', duration: 1.2, ease: 'expo.out', clearProps: 'clipPath,transform',
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true }
+    });
+  });
+  document.querySelectorAll('[data-rise]:not(.section-title):not(.contact__line)').forEach(function (el) {
     gsap.from(el, {
-      y: 20, opacity: 0, duration: 0.7, ease: 'power3.out',
+      y: 22, opacity: 0, duration: 0.9, ease: 'expo.out',
       scrollTrigger: { trigger: el, start: 'top 90%', once: true }
     });
   });
@@ -233,7 +238,6 @@
   const section = document.querySelector('.folders');
   if (section) {
     const folders = gsap.utils.toArray('.folders .folder');
-    const lead = section.querySelector('.folders__lead');
     const mm = gsap.matchMedia();
 
     mm.add('(min-width: 860px) and (min-height: 500px)', function () {
@@ -248,11 +252,10 @@
       const settled = [0];
       folders.forEach(function (f, i) {
         if (i === 0) return;
-        const at = 0.3 + (i - 1) * 1.25;
+        const at = 0.5 + (i - 1) * 1.6;
         tl.fromTo(f, { y: function () { return window.innerHeight; } }, { y: 0, duration: 1 }, at);
         settled[i] = at + 1;
       });
-      tl.to(lead, { opacity: 0, y: -24, duration: 0.5, ease: 'none' }, 0.8);
       tl.to({}, { duration: 0.8 });
 
       /* Keyboard users land on a folder that has not slid in yet: bring it in. */

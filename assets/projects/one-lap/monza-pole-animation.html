@@ -6,24 +6,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pole lap comparison</title>
 <style>
+@font-face { font-family: "Instrument Sans"; src: url("../../fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; }
 :root {
-  --bg: #0b0d12; --panel: #12151c; --line: #232836; --txt: #e8ebf2; --mut: #8a93a6; --warn: #ffd23f;
+  --bg: #0A141B; --panel: #0F1C25; --line: rgba(230, 236, 238, 0.14); --txt: #E6ECEE; --mut: #9AA5AA; --warn: #ffd23f;
 }
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
   background: var(--bg);
   color: var(--txt);
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-family: "Instrument Sans", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 .wrap { max-width: 1280px; margin: 0 auto; padding: 18px 16px 28px; }
 h1 { font-size: 22px; margin: 0; letter-spacing: .2px; }
 .sub { color: var(--mut); font-size: 13px; margin-top: 4px; }
 .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 14px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; position: relative; overflow: hidden; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; position: relative; overflow: hidden; }
 .card h3 {
   position: absolute; left: 14px; top: 10px; z-index: 2; margin: 0;
-  font-size: 11px; letter-spacing: 1.4px; color: var(--mut); text-transform: uppercase;
+  font-size: 13px; font-weight: 500; color: var(--mut);
 }
 canvas { display: block; width: 100%; }
 #map, #cam { height: 430px; }
