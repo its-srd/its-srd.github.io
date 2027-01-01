@@ -273,12 +273,13 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   font-size: var(--type-body);
 }
 .about__body {
-  grid-column: 5 / -1;
+  grid-column: 5 / span 7;
   margin-top: var(--space-title);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px clamp(32px, 4vw, 64px);
-  color: var(--soft);
+  gap: 1.3em;
+  max-width: 40em;
+  font-size: var(--type-subhead);
+  line-height: 1.55;
 }
 
 /* Education: a wind tunnel contraction. The streamlines start broad over the first
@@ -1218,7 +1219,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   }
   .doc-foot a { display: inline-block; }
   .about__lead, .about__body, .about__note { grid-column: 1 / -1; }
-  .about__body { grid-template-columns: 1fr; order: 2; }
+  .about__body { order: 2; font-size: var(--type-body); }
   .about__note { order: 3; margin-top: 32px; padding-right: 0; }
   .degree--broad, .degree--focus { grid-column: 1 / -1; }
   .degree--broad { order: 1; }
