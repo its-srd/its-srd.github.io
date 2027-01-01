@@ -1127,16 +1127,42 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .tag__dot--water { background: rgb(120, 160, 255); }
 .tag__dot--gas { background: rgb(240, 196, 146); }
 
-/* Leak sealing: a side view of the pipe wall, the leak hole and the sand */
-.jet--leak { aspect-ratio: 1000 / 520; max-width: calc((100svh - 260px) * 1.923); }
-#leak-sand circle { fill: none; stroke: rgba(230, 236, 238, 0.4); stroke-width: 1; }
-.leak__gel { fill: rgba(240, 196, 146, 0.16); }
-.leak__wall { fill: #1E3543; stroke: var(--smoke); stroke-width: 1.5; }
-.leak__pieces { fill: #D5DCDF; }
-.leak__sink { opacity: 0; }
-.leak__small { fill: var(--hotwire); }
-.tag--on { padding: 3px 8px; border-radius: 4px; color: var(--smoke); background: var(--tunnel); }
-.tag__dot--piece { background: #D5DCDF; }
+/* Leak sealing: a lit side view of the pipe wall, the leak hole and the sand, edge to edge */
+.leak { position: relative; margin-inline: calc(-1 * var(--gutter)); height: clamp(320px, 62svh, 640px); overflow: hidden; }
+.leak__scene { display: block; width: 100%; height: 100%; }
+.leak__name {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(10, 20, 27, 0.72);
+  font-size: var(--type-label);
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--smoke);
+}
+.leak__name--line { margin-left: 42px; }
+.leak__name--line::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--smoke), rgba(230, 236, 238, 0.35));
+}
+.tag__dot--gel { background: #E0A062; }
+.tag__dot--piece { background: #E4E4DE; }
+.has-motion .stage--leak { height: 340vh; }
+.has-motion .stage--leak .stage__pin { justify-content: flex-start; }
+.has-motion .stage--leak .leak { flex: none; height: calc(100svh - 168px); }
+@media (max-width: 859px) {
+  .has-motion .stage--leak { height: 300vh; }
+  .has-motion .stage--leak .leak { height: 62svh; }
+  .leak__name--line { margin-left: 26px; }
+  .leak__name--line::before { width: 26px; }
+}
 
 /* Next folder */
 .next {
