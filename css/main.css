@@ -25,6 +25,7 @@
   --stock-formula: #14322A;
   --stock-caltec: #2A2440;
   --stock-gas: #37291A;
+  --stock-leak: #2F3418;
   --stock-lap: #3E1C22;
 
   --serif: "Newsreader", Georgia, serif;
@@ -476,10 +477,11 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   outline: none;
 }
 .folder:first-child { margin-top: 0; }
-.folder--formula { --stock: var(--stock-formula); --tab-x: 18%; }
-.folder--caltec { --stock: var(--stock-caltec); --tab-x: 36%; }
-.folder--gas { --stock: var(--stock-gas); --tab-x: 54%; }
-.folder--lap { --stock: var(--stock-lap); --tab-x: 72%; }
+.folder--formula { --stock: var(--stock-formula); --tab-x: 15%; }
+.folder--caltec { --stock: var(--stock-caltec); --tab-x: 30%; }
+.folder--gas { --stock: var(--stock-gas); --tab-x: 44%; }
+.folder--leak { --stock: var(--stock-leak); --tab-x: 61%; }
+.folder--lap { --stock: var(--stock-lap); --tab-x: 76%; }
 
 .folder__lift {
   position: relative;
@@ -579,7 +581,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 /* Pinned stage on larger screens. Everywhere else, phones on their side included, the folders are a
    plain list, so nothing slides over text that is being read. Same query as the timeline in main.js. */
 @media (min-width: 860px) and (min-height: 500px) {
-  .has-motion .folders { height: 560vh; padding: 0; }
+  .has-motion .folders { height: 665vh; padding: 0; }
   .has-motion .folders__stage {
     position: sticky;
     top: 0;
@@ -606,6 +608,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   .has-motion .folder:nth-child(3) { top: 52px; }
   .has-motion .folder:nth-child(4) { top: 78px; }
   .has-motion .folder:nth-child(5) { top: 104px; }
+  .has-motion .folder:nth-child(6) { top: 130px; }
   .has-motion .folder__lift { height: 100%; }
   /* Runs past the fold, so lifting a folder never exposes the one beneath it. */
   .has-motion .folder__front { height: calc(100% - 16px + 18vh); min-height: 0; padding-bottom: calc(18vh + 104px); }
@@ -617,12 +620,27 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   .has-motion .folder:last-child:focus-visible .folder__lift { transform: translateY(-2vh); }
   .has-motion .folder:focus-visible .folder__sheet { transform: translateY(-14px); opacity: 0.8; }
 }
-/* Five folders on a short screen: closer tabs leave room for the text of the last ones. */
+/* Six tabs on a narrow screen: slimmer, and spaced by the length of their names. */
+@media (min-width: 860px) and (max-width: 1199px) {
+  .folder__tab { min-width: 0; padding-inline: 16px; }
+  .folder--formula { --tab-x: 16.2%; }
+  .folder--caltec { --tab-x: 34.5%; }
+  .folder--gas { --tab-x: 52%; }
+  .folder--leak { --tab-x: 73.5%; }
+  .folder--lap { --tab-x: 87.5%; }
+}
+/* Six folders on a short screen: closer tabs leave room for the text of the last ones. */
 @media (min-width: 860px) and (min-height: 500px) and (max-height: 720px) {
   .has-motion .folder:nth-child(2) { top: 18px; }
   .has-motion .folder:nth-child(3) { top: 36px; }
   .has-motion .folder:nth-child(4) { top: 54px; }
   .has-motion .folder:nth-child(5) { top: 72px; }
+  .has-motion .folder:nth-child(6) { top: 90px; }
+  /* The longest card: a wider title and tighter lines keep its result clear of the button. */
+  .has-motion .folder--leak .folder__front { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .has-motion .folder--leak :is(.folder__title, .folder__summary, .folder__result) { max-width: 40rem; }
+  .has-motion .folder--leak .folder__summary { margin-top: 14px; }
+  .has-motion .folder--leak .folder__result { margin-top: 10px; }
 }
 /* Hover only where a pointer can hover: on touch it would stick after a tap. */
 @media (min-width: 860px) and (min-height: 500px) and (hover: hover) {
@@ -696,6 +714,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .doc-head--formula { --stock: var(--stock-formula); }
 .doc-head--caltec { --stock: var(--stock-caltec); }
 .doc-head--gas { --stock: var(--stock-gas); }
+.doc-head--leak { --stock: var(--stock-leak); }
 .doc-head--lap { --stock: var(--stock-lap); }
 .doc-kicker { font-weight: 500; }
 .doc-title {
@@ -1108,6 +1127,17 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .tag__dot--water { background: rgb(120, 160, 255); }
 .tag__dot--gas { background: rgb(240, 196, 146); }
 
+/* Leak sealing: a side view of the pipe wall, the leak hole and the sand */
+.jet--leak { aspect-ratio: 1000 / 520; max-width: calc((100svh - 260px) * 1.923); }
+#leak-sand circle { fill: none; stroke: rgba(230, 236, 238, 0.4); stroke-width: 1; }
+.leak__gel { fill: rgba(240, 196, 146, 0.16); }
+.leak__wall { fill: #1E3543; stroke: var(--smoke); stroke-width: 1.5; }
+.leak__pieces { fill: #D5DCDF; }
+.leak__sink { opacity: 0; }
+.leak__small { fill: var(--hotwire); }
+.tag--on { padding: 3px 8px; border-radius: 4px; color: var(--smoke); background: var(--tunnel); }
+.tag__dot--piece { background: #D5DCDF; }
+
 /* Next folder */
 .next {
   --stock: var(--stock-formula);
@@ -1122,6 +1152,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .next--cranfield { --stock: var(--stock-cranfield); }
 .next--caltec { --stock: var(--stock-caltec); }
 .next--gas { --stock: var(--stock-gas); }
+.next--leak { --stock: var(--stock-leak); }
 .next--lap { --stock: var(--stock-lap); }
 .next__tab {
   position: absolute;
@@ -1170,6 +1201,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .doc-foot--formula { --stock: var(--stock-formula); }
 .doc-foot--caltec { --stock: var(--stock-caltec); }
 .doc-foot--gas { --stock: var(--stock-gas); }
+.doc-foot--leak { --stock: var(--stock-leak); }
 .doc-foot--lap { --stock: var(--stock-lap); }
 .doc-foot a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
@@ -1327,6 +1359,9 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   border-radius: 6px;
   border: 1px solid var(--rule);
 }
+/* A video taller than it is wide, shown whole. */
+.explainer__video--tall { max-width: 560px; aspect-ratio: 1120 / 1296; }
+.explainer__meta--tall { max-width: 560px; }
 .explainer__meta { margin-top: 12px; color: var(--soft); font-size: var(--type-small); }
 @media (max-width: 859px) {
   .explainer__body { grid-column: 1 / -1; }

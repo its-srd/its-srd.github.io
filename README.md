@@ -22,6 +22,7 @@ Then open http://localhost:8000.
 | `js/main.js` | Smooth scroll, the exit from the tunnel, reveals, folder stack |
 | `js/stage.js` | Pinned scroll figures and their progress line |
 | `js/caltec.js`, `js/caltec-gas.js` | The moving flow in the two Caltec sketches |
+| `js/leak-sealing.js` | The steps of the leak sealing sketch |
 | `js/plots.js` | Result charts that draw in on scroll (static SVG in the project pages) |
 | `js/flow/` | The live solver: `solver.js`, `shaders.js`, and the car outline in `car-shape.js` |
 | `assets/vendor/` | GSAP 3.12.5, ScrollTrigger and Lenis 1.1.13 |

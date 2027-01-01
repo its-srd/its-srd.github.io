@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leak sealing, Soham Dhage</title>
+<meta name="description" content="A CFD study of sealing a leak in a buried water pipe from the inside, with a gel that carries calcium carbonate.">
+<meta name="theme-color" content="#0A141B">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://its-srd.github.io/projects/leak-sealing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leak sealing, Soham Dhage">
+<meta property="og:description" content="A CFD study of sealing a leak in a buried water pipe from the inside, with a gel that carries calcium carbonate.">
+<meta property="og:url" content="https://its-srd.github.io/projects/leak-sealing.html">
+<meta property="og:image" content="https://its-srd.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<nav class="nav nav--stay" aria-label="Main">
+  <a class="back" href="../index.html#projects">
+    <svg viewBox="0 0 20 12" width="20" height="12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 6H1.5M6.5 1L1.5 6L6.5 11"/></svg>
+    Back to projects
+  </a>
+  <div class="nav__links"><a href="../index.html">Soham Dhage</a></div>
+</nav>
+
+<header class="doc-head doc-head--leak">
+  <p class="doc-kicker">Leak sealing</p>
+  <h1 class="doc-title">CFD study of sealing a buried pipe leak from the inside</h1>
+  <p class="doc-context">A personal project from December 2026: a leaking water pipe under sand, a gel and calcium carbonate, modelled in ANSYS Fluent on a laptop.</p>
+</header>
+
+<section class="doc explainer-wrap" aria-label="Simulation video">
+  <div class="doc-row explainer" id="video">
+    <h2 class="doc-row__label">Simulation video</h2>
+    <div class="doc-row__body explainer__body">
+      <video class="explainer__video explainer__video--tall" controls preload="none" playsinline poster="../assets/projects/leak-sealing/leak-filling.jpg" width="1120" height="1296" aria-label="Side view of a pipe with a leak hole in its top wall and sand above. White pieces of calcium carbonate move along with the gel. Some are drawn up into the hole, which fills from the sand side down until it is full.">
+        <source src="../assets/projects/leak-sealing/leak-filling.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="../assets/projects/leak-sealing/leak-filling.mp4">Download it instead</a>.
+      </video>
+      <p class="explainer__meta explainer__meta--tall">11 s, no sound. ANSYS Fluent result: gel flows along the pipe and carries 1 mm pieces of calcium carbonate into the leak hole on the top side. Colour shows gel speed, which is held fixed.</p>
+    </div>
+  </div>
+</section>
+
+<main class="doc">
+  <div class="doc-row">
+    <h2 class="doc-row__label">Objective</h2>
+    <div class="doc-row__body">
+      <p>Finding and repairing a leak in a buried water pipe usually means digging. Origin Tech seals leaks from inside the pipe instead, with a gel that carries minerals to the hole. I wanted to understand why that can work, using only public information and my own model.</p>
+      <p>The question was whether a gel can carry calcium carbonate up to a leak on the top side of a pipe, fill the hole, and how much water would still get past. The sealing idea is Origin Tech's. The gel and the calcium carbonate sizes here are my own choices, not its recipe, and this is not a study for or with the company.</p>
+    </div>
+  </div>
+
+</main>
+
+<section class="stage stage--leak" aria-label="How a gel carries calcium carbonate to a leak">
+  <div class="stage__pin">
+    <div class="jet jet--leak">
+      <svg class="jet__sketch" viewBox="0 0 1000 520" role="img" aria-labelledby="leak-title" fill="none">
+        <title id="leak-title">Generic side view of a buried pipe with a leak hole in its top wall and sand above. Gel flows along the pipe from left to right and carries pieces of calcium carbonate. Some are drawn up into the hole and pack against the sand.</title>
+          <defs>
+            <pattern id="leak-sand" width="12" height="20.8" patternUnits="userSpaceOnUse" patternTransform="translate(0 5)"><circle cx="6" cy="5.2" r="5"/><circle cx="0" cy="15.6" r="5"/><circle cx="12" cy="15.6" r="5"/></pattern>
+          </defs>
+          <rect class="leak__sand" x="0" y="0" width="1000" height="130" fill="url(#leak-sand)" data-at="0" data-dur=".06"/>
+          <path class="leak__gel" d="M0 250H462.5V130H537.5V250H1000V504H0Z"/>
+          <g class="leak__wall" data-at=".02" data-dur=".06"><path d="M-4 130H462.5V250H-4ZM1004 130H537.5V250H1004ZM-4 504H1004V524H-4Z"/></g>
+          <g class="leak__pieces leak__flow"><circle cx="1164.3" cy="338.0" r="7.5"/><circle cx="627.7" cy="268.4" r="7.5"/><circle cx="1402.8" cy="401.6" r="7.5"/><circle cx="1030.8" cy="342.9" r="7.5"/><circle cx="869.7" cy="485.7" r="7.5"/><circle cx="1532.3" cy="477.5" r="7.5"/><circle cx="672.6" cy="306.2" r="7.5"/><circle cx="1308.2" cy="446.8" r="7.5"/><circle cx="1503.0" cy="419.7" r="7.5"/><circle cx="1528.6" cy="301.0" r="7.5"/><circle cx="1615.7" cy="327.3" r="7.5"/><circle cx="1375.3" cy="481.2" r="7.5"/><circle cx="408.2" cy="423.1" r="7.5"/><circle cx="753.0" cy="415.6" r="7.5"/><circle cx="13.2" cy="380.5" r="7.5"/><circle cx="531.3" cy="434.0" r="7.5"/><circle cx="544.5" cy="367.4" r="7.5"/><circle cx="1574.1" cy="345.0" r="7.5"/><circle cx="952.5" cy="368.8" r="7.5"/><circle cx="299.0" cy="379.8" r="7.5"/><circle cx="1025.4" cy="297.1" r="7.5"/><circle cx="116.7" cy="298.7" r="7.5"/><circle cx="615.9" cy="361.8" r="7.5"/><circle cx="840.9" cy="285.3" r="7.5"/><circle cx="995.7" cy="449.4" r="7.5"/><circle cx="943.0" cy="444.7" r="7.5"/><circle cx="575.7" cy="279.4" r="7.5"/><circle cx="366.4" cy="277.6" r="7.5"/><circle cx="136.0" cy="452.8" r="7.5"/><circle cx="1172.0" cy="290.6" r="7.5"/><circle cx="1220.8" cy="300.4" r="7.5"/><circle cx="1105.9" cy="320.7" r="7.5"/><circle cx="330.3" cy="483.3" r="7.5"/><circle cx="789.5" cy="325.6" r="7.5"/><circle cx="478.5" cy="417.1" r="7.5"/><circle cx="315.3" cy="336.0" r="7.5"/><circle cx="216.5" cy="351.7" r="7.5"/><circle cx="95.8" cy="460.6" r="7.5"/><circle cx="981.5" cy="334.3" r="7.5"/><circle cx="1571.7" cy="483.9" r="7.5"/><circle cx="1244.9" cy="375.9" r="7.5"/><circle cx="418.5" cy="351.0" r="7.5"/><circle cx="1393.3" cy="363.9" r="7.5"/><circle cx="1204.5" cy="424.5" r="7.5"/><circle cx="573.1" cy="398.1" r="7.5"/><circle cx="154.5" cy="290.6" r="7.5"/><circle cx="783.6" cy="275.3" r="7.5"/><circle cx="720.7" cy="384.3" r="7.5"/><circle cx="1362.0" cy="384.4" r="7.5"/><circle cx="1132.1" cy="450.3" r="7.5"/><circle cx="888.3" cy="426.4" r="7.5"/><circle cx="357.9" cy="382.6" r="7.5"/><circle cx="50.2" cy="306.3" r="7.5"/><circle cx="273.3" cy="417.9" r="7.5"/><circle cx="231.0" cy="401.9" r="7.5"/><circle cx="1273.0" cy="309.6" r="7.5"/><circle cx="199.6" cy="458.1" r="7.5"/><circle cx="429.7" cy="270.9" r="7.5"/><circle cx="455.8" cy="352.5" r="7.5"/><circle cx="1256.7" cy="443.6" r="7.5"/><circle cx="720.8" cy="344.9" r="7.5"/><circle cx="1011.0" cy="389.6" r="7.5"/><circle cx="582.3" cy="344.1" r="7.5"/><circle cx="585.4" cy="478.7" r="7.5"/><circle cx="36.1" cy="409.7" r="7.5"/><circle cx="16.0" cy="444.1" r="7.5"/><circle cx="640.6" cy="454.5" r="7.5"/><circle cx="1080.1" cy="432.6" r="7.5"/><circle cx="1187.6" cy="460.1" r="7.5"/><circle cx="1321.8" cy="368.5" r="7.5"/><circle cx="843.6" cy="447.8" r="7.5"/><circle cx="1103.7" cy="393.3" r="7.5"/><circle cx="1619.7" cy="386.0" r="7.5"/><circle cx="514.0" cy="467.1" r="7.5"/></g>
+          <g class="leak__pieces leak__sink" aria-hidden="true"><circle cx="150.0" cy="300.0" r="7.5"/><circle cx="262.0" cy="284.0" r="7.5"/><circle cx="372.0" cy="310.0" r="7.5"/><circle cx="478.0" cy="288.0" r="7.5"/><circle cx="590.0" cy="304.0" r="7.5"/><circle cx="706.0" cy="286.0" r="7.5"/><circle cx="830.0" cy="308.0" r="7.5"/></g>
+          <g class="leak__pieces leak__big"><circle cx="489.8" cy="138.0" r="7.5"/><circle cx="479.7" cy="149.6" r="7.5"/><circle cx="508.8" cy="138.0" r="7.5"/><circle cx="475.2" cy="164.4" r="7.5"/><circle cx="502.1" cy="152.0" r="7.5"/><circle cx="492.2" cy="164.0" r="7.5"/><circle cx="474.4" cy="180.0" r="7.5"/><circle cx="500.4" cy="177.2" r="7.5"/><circle cx="473.2" cy="195.6" r="7.5"/><circle cx="496.2" cy="192.0" r="7.5"/><circle cx="475.1" cy="210.8" r="7.5"/><circle cx="476.3" cy="226.4" r="7.5"/><circle cx="495.6" cy="207.6" r="7.5"/><circle cx="519.0" cy="149.6" r="7.5"/><circle cx="478.2" cy="241.6" r="7.5"/><circle cx="507.4" cy="217.6" r="7.5"/><circle cx="526.0" cy="163.2" r="7.5"/><circle cx="504.5" cy="232.8" r="7.5"/><circle cx="494.0" cy="244.0" r="7.5"/><circle cx="527.6" cy="178.8" r="7.5"/><circle cx="520.8" cy="225.2" r="7.5"/><circle cx="518.3" cy="240.4" r="7.5"/></g>
+          <g class="leak__pieces leak__small"><circle cx="530.9" cy="205.8" r="3.2"/><circle cx="471.2" cy="135.4" r="3.2"/><circle cx="490.8" cy="149.7" r="3.2"/><circle cx="486.9" cy="179.6" r="3.2"/><circle cx="512.6" cy="183.6" r="3.2"/><circle cx="522.1" cy="137.2" r="3.2"/><circle cx="511.4" cy="164.9" r="3.2"/><circle cx="467.4" cy="155.1" r="3.2"/><circle cx="510.6" cy="199.5" r="3.2"/><circle cx="529.1" cy="195.9" r="3.2"/><circle cx="478.7" cy="135.0" r="3.2"/><circle cx="510.2" cy="191.4" r="3.2"/><circle cx="529.7" cy="216.7" r="3.2"/><circle cx="531.1" cy="231.3" r="3.2"/><circle cx="515.7" cy="174.1" r="3.2"/><circle cx="521.4" cy="201.1" r="3.2"/><circle cx="532.4" cy="136.0" r="3.2"/><circle cx="531.3" cy="150.4" r="3.2"/><circle cx="470.4" cy="143.2" r="3.2"/><circle cx="483.7" cy="186.4" r="3.2"/><circle cx="494.6" cy="225.8" r="3.2"/><circle cx="467.4" cy="219.3" r="3.2"/><circle cx="511.8" cy="206.9" r="3.2"/><circle cx="489.3" cy="221.5" r="3.2"/><circle cx="487.4" cy="231.7" r="3.2"/><circle cx="519.8" cy="209.7" r="3.2"/><circle cx="531.6" cy="245.2" r="3.2"/><circle cx="519.0" cy="191.5" r="3.2"/><circle cx="484.2" cy="202.2" r="3.2"/><circle cx="528.2" cy="143.1" r="3.2"/><circle cx="467.7" cy="233.5" r="3.2"/><circle cx="496.0" cy="219.2" r="3.2"/><circle cx="504.5" cy="164.7" r="3.2"/><circle cx="486.6" cy="214.8" r="3.2"/><circle cx="533.1" cy="223.4" r="3.2"/><circle cx="505.4" cy="244.3" r="3.2"/><circle cx="533.1" cy="189.4" r="3.2"/><circle cx="530.4" cy="238.0" r="3.2"/><circle cx="484.5" cy="193.0" r="3.2"/><circle cx="483.9" cy="173.6" r="3.2"/><circle cx="467.0" cy="241.7" r="3.2"/><circle cx="525.8" cy="189.8" r="3.2"/><circle cx="465.7" cy="140.7" r="1.5"/><circle cx="507.7" cy="170.6" r="1.5"/><circle cx="475.6" cy="140.3" r="1.5"/><circle cx="468.5" cy="246.8" r="1.5"/><circle cx="516.6" cy="161.7" r="1.5"/><circle cx="466.0" cy="187.5" r="1.5"/><circle cx="511.6" cy="247.4" r="1.5"/><circle cx="516.0" cy="204.1" r="1.5"/><circle cx="534.3" cy="213.3" r="1.5"/><circle cx="488.9" cy="185.2" r="1.5"/><circle cx="465.9" cy="132.9" r="1.5"/><circle cx="493.5" cy="234.3" r="1.5"/><circle cx="520.8" cy="171.3" r="1.5"/><circle cx="505.7" cy="187.6" r="1.5"/><circle cx="504.9" cy="196.3" r="1.5"/><circle cx="465.6" cy="164.2" r="1.5"/><circle cx="466.5" cy="149.2" r="1.5"/><circle cx="485.2" cy="207.9" r="1.5"/><circle cx="510.4" cy="173.0" r="1.5"/><circle cx="465.5" cy="206.4" r="1.5"/><circle cx="528.1" cy="201.7" r="1.5"/><circle cx="533.4" cy="156.4" r="1.5"/><circle cx="534.4" cy="194.6" r="1.5"/><circle cx="526.1" cy="132.3" r="1.5"/><circle cx="507.6" cy="160.1" r="1.5"/><circle cx="466.4" cy="224.5" r="1.5"/><circle cx="527.6" cy="137.8" r="1.5"/><circle cx="505.3" cy="203.5" r="1.5"/><circle cx="529.6" cy="210.9" r="1.5"/><circle cx="491.7" cy="181.3" r="1.5"/><circle cx="516.8" cy="215.1" r="1.5"/><circle cx="511.2" cy="177.5" r="1.5"/><circle cx="524.9" cy="211.0" r="1.5"/><circle cx="522.6" cy="215.2" r="1.5"/><circle cx="533.6" cy="144.7" r="1.5"/><circle cx="517.6" cy="134.4" r="1.5"/><circle cx="499.8" cy="140.6" r="1.5"/><circle cx="534.7" cy="170.1" r="1.5"/><circle cx="534.6" cy="241.0" r="1.5"/><circle cx="465.6" cy="169.2" r="1.5"/><circle cx="490.9" cy="174.5" r="1.5"/><circle cx="465.7" cy="175.1" r="1.5"/><circle cx="501.4" cy="200.0" r="1.5"/><circle cx="520.6" cy="186.6" r="1.5"/><circle cx="466.1" cy="160.1" r="1.5"/><circle cx="513.3" cy="157.3" r="1.5"/><circle cx="516.4" cy="165.2" r="1.5"/><circle cx="515.9" cy="196.1" r="1.5"/><circle cx="482.6" cy="217.9" r="1.5"/><circle cx="526.6" cy="234.1" r="1.5"/><circle cx="534.9" cy="200.6" r="1.5"/><circle cx="492.0" cy="216.2" r="1.5"/><circle cx="470.0" cy="149.2" r="1.5"/><circle cx="498.9" cy="136.1" r="1.5"/><circle cx="515.3" cy="169.0" r="1.5"/><circle cx="517.9" cy="184.3" r="1.5"/><circle cx="523.7" cy="195.5" r="1.5"/><circle cx="534.4" cy="140.7" r="1.5"/><circle cx="498.3" cy="132.8" r="1.5"/><circle cx="516.5" cy="199.9" r="1.5"/><circle cx="465.3" cy="212.2" r="1.5"/><circle cx="495.3" cy="230.8" r="1.5"/><circle cx="534.8" cy="166.2" r="1.5"/><circle cx="465.4" cy="201.2" r="1.5"/><circle cx="485.7" cy="225.6" r="1.5"/><circle cx="489.5" cy="154.8" r="1.5"/><circle cx="492.9" cy="154.3" r="1.5"/><circle cx="534.4" cy="210.0" r="1.5"/><circle cx="465.8" cy="228.7" r="1.5"/><circle cx="486.8" cy="236.8" r="1.5"/><circle cx="525.2" cy="207.6" r="1.5"/><circle cx="495.4" cy="145.5" r="1.5"/><circle cx="506.4" cy="207.4" r="1.5"/><circle cx="469.1" cy="171.5" r="1.5"/><circle cx="465.2" cy="181.8" r="1.5"/><circle cx="518.2" cy="179.5" r="1.5"/><circle cx="504.9" cy="200.1" r="1.5"/><circle cx="489.5" cy="199.0" r="1.5"/><circle cx="484.2" cy="221.4" r="1.5"/><circle cx="480.4" cy="140.0" r="1.5"/><circle cx="526.6" cy="245.3" r="1.5"/><circle cx="465.0" cy="246.7" r="1.5"/><circle cx="507.4" cy="184.6" r="1.5"/><circle cx="466.2" cy="136.5" r="1.5"/><circle cx="485.5" cy="157.1" r="1.5"/><circle cx="465.5" cy="145.6" r="1.5"/><circle cx="499.8" cy="223.8" r="1.5"/><circle cx="489.0" cy="226.6" r="1.5"/><circle cx="465.1" cy="178.4" r="1.5"/><circle cx="515.3" cy="187.9" r="1.5"/><circle cx="520.9" cy="132.2" r="1.5"/><circle cx="515.0" cy="211.4" r="1.5"/><circle cx="531.4" cy="200.7" r="1.5"/><circle cx="534.5" cy="218.1" r="1.5"/><circle cx="483.4" cy="160.0" r="1.5"/><circle cx="527.3" cy="153.9" r="1.5"/><circle cx="511.1" cy="159.9" r="1.5"/><circle cx="534.8" cy="234.8" r="1.5"/></g>
+          <path class="sk sk--leader" d="M600 190H541" data-at=".1" data-dur=".03"/>
+      </svg>
+      <span class="tag tag--on" style="left:2%;top:12.5%" data-at=".06">Sand</span>
+      <span class="tag" style="left:2%;top:36.5%;translate:0 -50%" data-at=".08">Pipe wall</span>
+      <span class="tag" style="left:60.8%;top:36.5%;translate:0 -50%" data-at=".1">Leak hole</span>
+      <span class="tag tag--on" style="left:2%;top:86%" data-at=".3"><i class="tag__dot tag__dot--gas"></i>Gel</span>
+      <span class="tag tag--on" style="right:2%;top:86%" data-at=".2"><i class="tag__dot tag__dot--piece"></i>Calcium carbonate</span>
+    </div>
+    <div class="stage__steps">
+      <p class="stage__step" data-from="0" data-to=".16">A buried pipe with a 5 mm leak hole on its top side. This generic sketch shows the idea. It is not a CFD result.</p>
+      <p class="stage__step" data-from=".18" data-to=".43">In plain water, large pieces of calcium carbonate sink away from a hole on the top side. A thick gel holds them up and carries them along.</p>
+      <p class="stage__step" data-from=".45" data-to=".74">Gel leaking through the hole draws pieces in with it. The sand outside stops them, so the hole fills from the sand side down.</p>
+      <p class="stage__step" data-from=".76" data-to="1">Smaller pieces close the gaps between the larger ones. That is what cuts the leak most.</p>
+    </div>
+  </div>
+</section>
+
+<div class="doc">
+  <div class="doc-row">
+    <h2 class="doc-row__label">Cases</h2>
+    <div class="doc-row__body">
+      <p>The model was built up in steps, each answering one question.</p>
+      <dl class="spec spec--text">
+        <div><dt>Plain pipe</dt><dd>Does the model give the friction a standard formula predicts?</dd></div>
+        <div><dt>Sand outside</dt><dd>How much of the leak does packed sand hold back by itself?</dd></div>
+        <div><dt>Water or gel</dt><dd>Does calcium carbonate reach a hole on the top side?</dd></div>
+        <div><dt>Filling the hole</dt><dd>Does the gel carry enough in to fill it?</dd></div>
+        <div><dt>Filled hole at 3 bar</dt><dd>How much water still leaks past each mix of sizes?</dd></div>
+        <div><dt>Smallest sizes</dt><dd>Do the fine pieces stay, or slip out through the sand?</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Set-up in numbers</h2>
+    <div class="doc-row__body">
+      <dl class="spec">
+        <div><dt>Pipe</dt><dd>100 mm inside diameter, 8 mm wall</dd></div>
+        <div><dt>Leak hole</dt><dd>5 mm wide, on the top side</dd></div>
+        <div><dt>Pipe pressure</dt><dd>3 bar</dd></div>
+        <div><dt>Outside the pipe</dt><dd>0.5 mm sand, as a porous zone</dd></div>
+        <div><dt>Gel</dt><dd>1.4% xanthan gum in water</dd></div>
+        <div><dt>Calcium carbonate</dt><dd>1, 0.3, 0.1 and 0.03 mm, 20 g per litre of each</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Methodology</h2>
+    <div class="doc-row__body">
+      <ol class="flowline" aria-label="Workflow"><li>Geometry</li><li>Mesh</li><li>Fluent set up</li><li>Gel flow</li><li>Moving pieces</li><li>Leak runs</li><li>Checks</li></ol>
+      <ul class="doc-list">
+        <li>Modelled the gel as a non-Newtonian (Herschel-Bulkley) fluid in laminar flow, with measured values from a published paper on xanthan gum.</li>
+        <li>Tracked the calcium carbonate as separate pieces that touch and push each other, using the discrete element method in Fluent. The gel flow was solved first and then held fixed.</li>
+        <li>Modelled the sand as a porous zone that lets water through. The pieces stop where the hole meets the sand.</li>
+        <li>Solved the water leak at 3 bar with k omega SST turbulence. The filled hole was a porous block, with its resistance taken from the Ergun formula.</li>
+        <li>Used separate small models, 1 to 2.5 mm wide, to see whether the finest sizes stay in the pile or slip into the sand.</li>
+        <li>Ran most of the steps with Python and PyFluent, and sized every case to fit on a laptop.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Why one size was not enough</h2>
+    <div class="doc-row__body">
+      <p>With only 1 mm pieces the hole looked full, but it still leaked. At 3 bar the leak fell from <u>2.93 to 1.48 L/min</u>, which is only about half. The gaps in a pile of 1 mm pieces are larger than the gaps in the sand outside, so water still finds an easy way through.</p>
+      <p>Adding smaller sizes fixed most of that, because each size fills the gaps left by the one above it. With four sizes, from 1 mm down to 0.03 mm, the leak fell to <u>0.11 L/min</u>.</p>
+      <p>One correction mattered here. In an early version the pieces were too soft, pressed into each other and made the pile look tighter than it should be. I reran two of the leak cases with a looser, more realistic pile. Their reductions dropped from 70% to 67%, and from 94% to 90%. The lower numbers are the ones shown here.</p>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Results</h2>
+    <div class="doc-row__body">
+      <ul class="doc-list">
+        <li><strong>Sand alone:</strong> in an earlier case at 0.5 bar, packed sand cut the leak from a 5 mm hole from 8.5 to 1.1 L/min. That is <u>at most 87%</u>, because real sand can wash away.</li>
+        <li><strong>Water or gel:</strong> in plain water, <u>56 of 60</u> pieces of 3 mm sank away from the hole. In the gel, none sank. This test had no sand outside.</li>
+        <li><strong>The gel fills the hole by itself:</strong> the gel carried 1 mm pieces along the pipe, and the leak pulled them into the hole, where they packed against the sand. I did not place any of them in the hole. It was full with about <u>165 pieces</u> after 1 second in the model. A real hole would take longer, because the gel would slow down as it fills.</li>
+        <li><strong>Leak at 3 bar:</strong> 2.93 L/min with the hole empty, 0.96 with 1 and 0.3 mm pieces (<u>67% less</u>), 0.30 with 0.3 and 0.1 mm (<u>90% less</u>) and 0.11 with all four sizes (<u>96% less</u>). These were separate runs, to measure the leak: here I placed the filling in the hole and held it still.</li>
+        <li><strong>Smallest sizes:</strong> about 1 in 4 of the 0.1 mm pieces slipped through bare sand. When they arrived together with 0.3 mm pieces, only about 3% were lost once the pile had formed.</li>
+        <li><strong>Without the sand:</strong> 3 mm pieces were pushed out through the hole. In this model the seal depends on the sand staying in place.</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="doc-fig doc-fig--plot doc-fig--narrow">
+    <img src="../assets/projects/leak-sealing/hole-filling.webp" alt="Line graph of the number of 1 mm pieces in the leak hole. It rises steadily to about 160 in the first second, then levels off at 168." width="1400" height="1400" loading="lazy" decoding="async">
+    <figcaption>Number of 1 mm pieces in the leak hole over time. The gel speed is held fixed, so the time is not a real filling time.</figcaption>
+  </figure>
+
+  <figure class="doc-fig doc-fig--plot doc-fig--narrow">
+    <img src="../assets/projects/leak-sealing/leak-at-3-bar.webp" alt="Bar graph of the leak at 3 bar. Empty hole 2.93 litres per minute, 1 and 0.3 mm filling 0.96, 0.3 and 0.1 mm filling 0.30, all four sizes 0.11." width="1400" height="1400" loading="lazy" decoding="async">
+    <figcaption>Water leak at 3 bar with sand outside. The filling was placed in the hole and held still.</figcaption>
+  </figure>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Verification</h2>
+    <div class="doc-row__body">
+      <p>The plain pipe came first. Its friction was <u>within about 5%</u> of the Colebrook formula, and closer on a finer mesh. Four turbulence models gave pipe friction within about 2% of each other.</p>
+      <p>For the filled hole, a hand calculation gave the same leak reductions to within about one percentage point for the two-size mixes. It uses the same resistance formula as the Fluent model, so it checks the set-up, not the physics. For the moving pieces, a run with real weight and a faster run with heavier pieces gave the same counts.</p>
+      <p>Nothing here has been compared with a lab or field test.</p>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Limitations</h2>
+    <div class="doc-row__body">
+      <ul class="doc-list">
+        <li>The 96% assumes the filling stays where I put it. Whether the filling and the sand hold at 3 bar, and for how long, has not been shown.</li>
+        <li>The four sizes were never run together as moving pieces. The video shows 1 mm pieces only.</li>
+        <li>How tightly the pieces pack changes the answer. For the four size mix, a fair range is about 90 to 97%.</li>
+        <li>The gel flow does not react to the pieces, so the model cannot give a real filling time.</li>
+        <li>The pieces are round, while real calcium carbonate is angular. The sand cannot move or wash away.</li>
+        <li>It covers one hole size, one gel and one sand, and the filled hole runs were not repeated on a finer mesh.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">Outcome</h2>
+    <div class="doc-row__body">
+      <p>In this model the idea works in two steps: the gel gets the calcium carbonate to the leak, and the mix of sizes does the sealing. It reduces the leak a lot but does not stop it completely. The next step would be a simple bench test, a pipe with a drilled hole under sand, to see whether the filling stays in place.</p>
+      <p>This is one of my first attempts at this kind of problem, so I would welcome comments from people who work with pipes and leaks.</p>
+    </div>
+  </div>
+
+  <div class="doc-row">
+    <h2 class="doc-row__label">What I learned</h2>
+    <div class="doc-row__body">
+      <ul class="doc-list">
+        <li>A hole that looks full can still leak. The gaps between the pieces matter more than how many pieces are in it.</li>
+        <li>A good looking number needs checking. Swapping a pile that was too tight for a more realistic one lowered two of my results.</li>
+        <li>It is worth saying exactly what the model worked out and what I set myself. In one run, the model worked out how the gel fills the hole. In the leak runs, I put the filling in myself and the model worked out how much water still got past.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<a class="next next--lap" href="one-lap.html">
+  <span class="next__tab">One Lap</span>
+  <span class="next__body">
+    <span class="next__hint">Next folder</span>
+    <span class="next__title">Telemetry analysis of the 0.077&nbsp;s pole margin at Monza</span>
+  </span>
+</a>
+<footer class="doc-foot doc-foot--lap">
+  <a href="../index.html#projects">All projects</a>
+  <a href="../assets/Soham_Dhage_CV.pdf" type="application/pdf">CV (PDF)</a>
+  <a href="mailto:sohamdhage751@gmail.com">sohamdhage751@gmail.com</a>
+</footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/stage.js"></script>
+<script src="../js/leak-sealing.js"></script>
+</body>
+</html>
