@@ -47,3 +47,48 @@ window.buildStage = function (stage, extend) {
   if (extend) extend(tl, pos);
   tl.to({}, { duration: 0.001 }, lead + 1);
 };
+
+/* On a phone the names of the parts stand in plain strips above and below the picture, never on it.
+   Each row is a list of names from left to right: { el, alpha, x, mark } where x is where it would like
+   to be centred and mark is the point a fine line runs to. Names in a row push each other aside. */
+window.nameRows = function () {
+  'use strict';
+  const places = new Map(), widths = new Map(), still = !document.documentElement.classList.contains('has-motion');
+  let last = 0;
+  const forget = function () { widths.clear(); };
+  window.addEventListener('resize', forget);
+  if (document.fonts) document.fonts.ready.then(forget);
+  const wide = function (el) { if (!widths.get(el)) widths.set(el, el.offsetWidth); return widths.get(el); };
+  return function (ctx, width, dpr, rows) {
+    const now = performance.now(), ease = still || now - last > 300 ? 1 : 1 - Math.exp((last - now) / 90);
+    last = now;
+    rows.forEach(function (row) {
+      row.names.forEach(function (n) { if (n.alpha < 0.02) { n.el.style.opacity = 0; places.delete(n.el); } });
+      const list = row.names.filter(function (n) { return n.alpha >= 0.02; });
+      let edge = 10;
+      list.forEach(function (n) { n.w = wide(n.el); n.left = Math.max(edge, n.x - n.w / 2); edge = n.left + n.w + 6; });
+      edge = width - 10;
+      for (let i = list.length - 1; i >= 0; i--) { const n = list[i]; n.left = Math.min(n.left, edge - n.w); edge = n.left - 6; }
+      edge = 0;
+      list.forEach(function (n) {
+        const was = places.get(n.el);
+        let left = was === undefined ? n.left : was + (n.left - was) * ease;
+        /* While they slide apart they still never touch. */
+        left = Math.max(left, edge); edge = left + n.w + 4;
+        places.set(n.el, left);
+        n.el.style.transform = 'translate(' + left.toFixed(1) + 'px,' + row.y.toFixed(1) + 'px) translateY(-50%)';
+        n.el.style.opacity = n.alpha.toFixed(3);
+        if (!n.mark) return;
+        const mx = n.mark[0], my = n.mark[1], sx = Math.min(Math.max(mx, left + 12), left + n.w - 12), sy = row.y + (my > row.y ? 11 : -11);
+        if (Math.abs(my - row.y) < 18) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalAlpha = n.alpha; ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 1;
+        const line = ctx.createLinearGradient(sx, sy, mx, my + 0.01);
+        line.addColorStop(0, 'rgba(230,236,238,0.45)'); line.addColorStop(1, 'rgba(230,236,238,0.95)');
+        ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(mx, my); ctx.stroke();
+        ctx.fillStyle = '#E6ECEE'; ctx.beginPath(); ctx.arc(mx, my, 2.2, 0, 7); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+    });
+  };
+};

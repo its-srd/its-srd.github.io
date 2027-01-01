@@ -67,6 +67,9 @@
   const grains = []; for (let i = 0; i < 14; i++) grains.push(grain());
 
   /* ---- View ---- */
+  /* On a phone the names stand in plain strips above and below, and the picture fills what is left. */
+  const arrange = window.nameRows();
+  let strips = false, top = 0, bottom = 0;
   let W = 0, H = 0, dpr = 1, unit = 1, set = null, setScale = 1, halfWide = 600, shade = null;
   const cam = { z: 1, y: 118 };
 
@@ -131,7 +134,9 @@
     W = box.width; H = box.height;
     dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2400000 / (W * H)));
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    unit = H / VIEW;
+    strips = window.innerWidth < 860 || window.innerHeight < 500;
+    top = strips ? (moving ? (window.innerHeight < 500 ? 52 : 86) : 4) + 32 : 0; bottom = H - (strips ? 32 : 0);
+    unit = (bottom - top) / (strips ? VIEW * 0.78 : VIEW);
     paintSet();
     shade = make(canvas.width, canvas.height);
     const g = shade.getContext('2d'), w = shade.width, h = shade.height;
@@ -140,7 +145,8 @@
       stops.forEach(function (s) { l.addColorStop(s[0], 'rgba(' + TUNNEL + ',' + s[1] + ')'); });
       g.fillStyle = l; g.fillRect(0, 0, w, h);
     };
-    fade(0, 0, 0, h, [[0, 1], [0.1, 0.55], [0.24, 0], [0.84, 0], [0.95, 0.72], [1, 1]]);
+    if (strips) fade(0, 0, 0, h, [[0, 1], [top / H, 1], [top / H + 0.07, 0], [bottom / H - 0.08, 0], [bottom / H, 1], [1, 1]]);
+    else fade(0, 0, 0, h, [[0, 1], [0.1, 0.55], [0.24, 0], [0.84, 0], [0.95, 0.72], [1, 1]]);
     if (W > 860) fade(0, 0, w, 0, [[0, 0.96], [0.2, 0.3], [0.36, 0], [0.64, 0], [0.8, 0.3], [1, 0.96]]);
     else fade(0, 0, w, 0, [[0, 0.5], [0.2, 0], [0.8, 0], [1, 0.5]]);
   }
@@ -268,7 +274,7 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = 'rgb(' + TUNNEL + ')'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(k, 0, 0, k, canvas.width / 2, canvas.height / 2 - cam.y * k);
+    ctx.setTransform(k, 0, 0, k, canvas.width / 2, (top + bottom) / 2 * dpr - cam.y * k);
     ctx.drawImage(set, -halfWide, MIDDLE - VIEW / 2 - 12, set.width / setScale, set.height / setScale);
 
     if (front > -700) {
@@ -345,10 +351,18 @@
   const names = {};
   stage.querySelectorAll('[data-name]').forEach(function (el) { names[el.dataset.name] = el; });
   function label() {
-    const s = unit * cam.z, sy = function (y) { return H / 2 + (y - cam.y) * s; };
+    const s = unit * cam.z, sy = function (y) { return (top + bottom) / 2 + (y - cam.y) * s; };
     const wide = W >= 860, side = wide ? Math.min(W * 0.27, 420) : W / 2 - 20;
     const put = function (el, x, y, a) { el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translateY(-50%)'; el.style.opacity = a.toFixed(3); };
     const p = scroll.p, low = Math.min(sy(FLOOR - 34), H * 0.86);
+    if (strips) {
+      const name = function (el, x, a, mark) { return { el: el, x: x, alpha: a, mark: mark }; };
+      arrange(ctx, W, dpr, [
+        { y: top - 20, names: [name(names.sand, W * 0.16, 1, [W * 0.16, Math.max(top + 22, sy(-22))]), name(names.hole, W / 2, 1, [W / 2, sy(WALL * 0.3)]), name(names.wall, W * 0.84, 1, [W * 0.84, sy(WALL / 2)])] },
+        { y: bottom + 18, names: [name(names.gel, W * 0.2, moving ? ramp(front, -500, -100) : 1), name(names.pieces, W * 0.7, moving ? ramp(p, 0.17, 0.2) : 1)] }
+      ]);
+      return;
+    }
     put(names.sand, W / 2 - side, Math.max(sy(0) - (wide ? 34 : 24), Math.min(sy(0) - 15, 104)), 1);
     put(names.wall, W / 2 - side, sy(WALL / 2), 1);
     put(names.hole, W / 2 + HOLE * s + 6, sy(WALL / 2), 1);

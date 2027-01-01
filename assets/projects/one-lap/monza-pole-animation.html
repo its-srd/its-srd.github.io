@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BxxFFgTujZtwql+VJ1AEMYEQgMmxAlcYSuRNCYw+HhA='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qHf6Ww6yTyoAtasWXYPpj6Vvm5zbSulshoqH5sZk2c4='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pole lap comparison</title>
 <style>
@@ -74,6 +74,19 @@ input[type=range] { flex: 1; min-width: 180px; accent-color: #e8ebf2; }
   .grid { grid-template-columns: 1fr; }
   .hud { grid-template-columns: 1fr 1fr; }
   .mid { grid-column: 1 / -1; order: -1; }
+}
+/* On a phone, either way up, the words stand above the pictures, not on them. */
+@media (max-width: 764px), (max-width: 860px) and (pointer: coarse) {
+  .card h3 { position: static; padding: 10px 14px 6px; }
+  .banner { position: static; transform: none; margin: 2px 14px 6px; text-align: center; min-height: calc(1.2em + 16px); box-sizing: border-box; }
+  .final { background: #0b0d12; }
+}
+@media (max-width: 330px) {
+  .drv { padding: 12px 10px; }
+  .spd { font-size: 32px; }
+  .row { gap: 6px; }
+  .lamp { padding: 3px 6px; letter-spacing: 0; }
+  .tp { width: auto; }
 }
 </style>
 </head>
@@ -427,14 +440,20 @@ function drawCam(frame) {
 
   const apart = Math.abs(CAR_A.d[whole] - CAR_B.d[whole]);
   const leader = CAR_A.d[whole] >= CAR_B.d[whole] ? CAR_A : CAR_B;
+  /* On a phone these two lines get a plain strip of their own under the track. */
+  const narrow = w < 500;
+  if (narrow) {
+    ctx.fillStyle = '#0F1C25';
+    ctx.fillRect(0, h - 50, w, 50);
+  }
   ctx.textAlign = 'left';
   ctx.fillStyle = SOFT;
   ctx.font = `600 13px ${FONT}`;
-  ctx.fillText(apart < 0.5 ? 'Side by side' : `${leader.code} ahead by about ${Math.round(apart)} m`, 14, h - 16);
+  ctx.fillText(apart < 0.5 ? 'Side by side' : `${leader.code} ahead by about ${Math.round(apart)} m`, 14, h - (narrow ? 30 : 16));
   ctx.fillStyle = MUTED;
   ctx.font = `11px ${FONT}`;
-  ctx.textAlign = 'right';
-  ctx.fillText('Ghost cars: two separate laps, same clock', w - 14, h - 16);
+  ctx.textAlign = narrow ? 'left' : 'right';
+  ctx.fillText('Ghost cars: two separate laps, same clock', narrow ? 14 : w - 14, h - (narrow ? 12 : 16));
 }
 
 /* ---- Gap chart ---- */
@@ -472,9 +491,9 @@ function drawStrip(frame) {
   ctx.fillText(`${hi.toFixed(2)} s`, left - 6, top + 8);
   ctx.fillText('0', left - 6, Y(0) + 4);
   ctx.textAlign = 'left';
-  ctx.fillText(`↑ ${CAR_B.code} behind ${CAR_A.code}`, left + 6, top + 10);
+  ctx.fillText(`↑ ${CAR_B.code} behind ${CAR_A.code}`, left + 6, view.w < 500 ? top - 12 : top + 10);
   ctx.textAlign = 'center';
-  for (let m = 0; m < DATA.lapLen; m += 1000) ctx.fillText(`${m} m`, X(m), view.h - 6);
+  for (let m = 0; m < DATA.lapLen; m += view.w < 310 ? 2000 : 1000) ctx.fillText(`${m} m`, X(m), view.h - 6);
 
   const done = trailingDistance(Math.floor(frame));
   const trace = (limit) => {

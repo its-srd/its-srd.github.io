@@ -218,21 +218,22 @@
     }
 
     function names(view) {
-      const p = view.p, X = view.sx, Y = view.sy, phone = view.phone, far = phone ? 1 - ramp(p, 0.68, 0.72) : 1, roof = Y(36);
+      const p = view.p, X = view.sx, Y = view.sy, phone = view.phone, roof = Y(36);
       const left = Math.max(X(40), view.W * 0.045);
-      view.put('ceiling', left, roof, phone ? 1 - ramp(p, 0.2, 0.24) : mix(1, ramp(X(FRONT) - left, 160, 200), ramp(on.seal, 0, 0.5)), 0);
-      view.put('walls', X(FRONT), roof, ramp(on.seal, 0.5, 1) * far, phone ? 0.3 : 0.5, [X(FRONT), Y(101)]);
-      view.put('skirts', X(500), roof, ramp(on.seal, 0.7, 1) * far, 0.5, [X(500), Y(107)]);
-      view.put('fans', X(FANS[1]), roof, ramp(on.fans, 0.5, 1) * far, phone ? 0.3 : 0.5, [X(FANS[1]), Y(147)]);
+      view.put('ceiling', left, roof, mix(1, ramp(X(FRONT) - left, 160, 200), ramp(on.seal, 0, 0.5)), 0, phone ? [left + 24, Y(CEILING) - 8] : null);
+      view.put('walls', X(FRONT), roof, ramp(on.seal, 0.5, 1) * (phone ? ramp(X(FRONT), 2, 16) : 1), 0.5, [X(FRONT), Y(101)]);
+      view.put('skirts', X(500), roof, ramp(on.seal, 0.7, 1), 0.5, [X(500), Y(107)]);
+      view.put('fans', X(FANS[1]), roof, ramp(on.fans, 0.5, 1), 0.5, [X(FANS[1]), Y(147)]);
       view.put('pressure', view.W * 0.045, view.H * 0.9, ramp(on.pull, 0.2, 0.6), 0);
       /* The two forces are named once the camera is far enough back to show their arrows. */
-      const room0 = ramp(view.H - Y(440), 0, 24);
-      view.put('required', X(396.8) - (phone ? 10 : 24), Y(402), ramp(on.force, 0.3, 0.7) * room0, 1);
-      view.put('downforce', X(603.2) + (phone ? 10 : 24), Y(402), ramp(on.force, 0.6, 1) * room0, 0);
+      const room0 = ramp(view.bottom - Y(440), 0, 24);
+      view.put('required', X(396.8) - 24, Y(402), ramp(on.force, 0.3, 0.7) * room0, 1, phone ? [X(396.8), Y(447)] : null);
+      view.put('downforce', X(603.2) + 24, Y(402), ramp(on.force, 0.6, 1) * room0, 0, phone ? [X(603.2), Y(446)] : null);
     }
 
     window.litScene(stage, {
       camera: [[0, 500, 212, 1060, 900, 440], [0.19, 500, 212, 1010, 880, 440], [0.31, 470, 142, 590, 420], [0.42, 490, 142, 560, 410], [0.53, 500, 132, 440, 380], [0.67, 512, 132, 420, 370], [0.8, 500, 216, 1000, 900, 580], [1, 500, 219, 1040, 900, 580]],
+      strips: { above: [['ceiling', 'walls', 'skirts', 'fans']], below: [['required', 'downforce'], ['pressure']] },
       top: CEILING, fade: [[0, 1], [0.1, 0.6], [0.22, 0], [0.92, 0], [1, 1]],
       still: [500, 219, 1060, 1040, 450],
       paint: paint, step: step, draw: draw, names: names
@@ -275,10 +276,10 @@
     const first = [0, 300, 136, 720, 690, 331], second = [0.08, 250, 170, 660, 580, 304];
     const whole = [0.97, 600, 278, 1300, 1270, 740], still = [600, 300, 1300, 1230, 690];
     function paint(view) {
-      const clear = view.moving ? Math.min(0.36, 108 / view.H) : 0.14;
+      const clear = view.moving ? Math.min(0.36, (window.innerHeight < 500 ? 60 : 108) / view.H) : 0.14;
       whole[5] = still[4] = 551 / (0.94 - clear); whole[2] = still[1] = 34 + whole[5] * (0.5 - clear);
       /* The first views keep the noised image clear of the menu. */
-      [first, second].forEach(function (c, i) { const s = Math.min(view.W / c[view.phone ? 4 : 3], view.H / c[5]); c[2] = Math.min([136, 170][i], 34 + (view.H / 2 - (view.moving ? view.phone ? 84 : 112 : 20)) / s); });
+      [first, second].forEach(function (c, i) { const s = Math.min(view.W / c[view.phone ? 4 : 3], view.H / c[5]); c[2] = Math.min([136, 170][i], 34 + (view.H / 2 - (view.moving ? window.innerHeight < 500 ? 56 : view.phone ? 84 : 112 : 20)) / s); });
       room = view.layer(-500, -260, 2200, 1140, 1100);
       const g = room.g;
       g.fillStyle = K.stops(g.createRadialGradient(600, 360, 40, 600, 330, 860), [[0, 'rgba(50,80,102,0.5)'], [0.5, 'rgba(28,48,64,0.3)'], [1, 'rgba(' + K.TUNNEL + ',0)']]); g.fillRect(-500, -260, 2200, 1140);
@@ -365,6 +366,11 @@
         if (px < 9 && !t.cap) return;
         ctx.globalAlpha = k * ramp(y, view.moving ? 74 : 4, view.moving ? 104 : 16) * (1 - ramp(y, view.H * 0.86, view.H * 0.93)); ctx.fillStyle = t.cap ? '#E6ECEE' : '#B4C2C9'; ctx.textAlign = t.side;
         ctx.font = (t.cap ? 500 : 400) + ' ' + clamp(px * (t.cap ? 0.94 : 1), 8, 15).toFixed(1) + 'px "Instrument Sans", Arial, sans-serif';
+        /* On a phone a word shows only while all of it is on the screen. */
+        if (view.phone && !t.turned) {
+          const w = ctx.measureText(t.text).width, left = x - w * ({ right: 1, end: 1, center: 0.5 }[t.side] || 0);
+          ctx.globalAlpha *= ramp(Math.min(left, view.W - left - w), 2, 14);
+        }
         if (t.turned) { ctx.save(); ctx.translate(x, y); ctx.rotate(-Math.PI / 2); ctx.fillText(t.text, 0, 0); ctx.restore(); } else ctx.fillText(t.text, x, y);
       });
     }

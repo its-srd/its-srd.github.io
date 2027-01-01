@@ -277,18 +277,19 @@
     const seen = function (x) { return ramp(X(x), -10, wide ? 70 : 20) * (1 - ramp(X(x), view.W - 70, view.W + 10)); };
     const shown = ramp(on.motive, 0.1, 0.35) * (1 - ramp(p, 0.6, 0.66) * (1 - ramp(p, 0.84, 0.9)));
     if (wide) view.put('motive', Math.max(X(110), view.W * 0.1), Y(AXIS), shown * ramp(X(SEAT), view.W * 0.06, view.W * 0.11), 0);
-    /* On a phone there is no room in the pipe, so the name stands below with a line up to it. */
-    else view.put('motive', 10, Y(352) + 32, shown * ramp(X(SEAT), 0, 10) * (1 - ramp(p, 0.58, 0.63)), 0, [Math.max(5, X(SEAT - 30)), Y(AXIS + 8)]);
-    view.put('suction', X(338) + 14, Y(wide ? 110 : 60), ramp(on.suction, 0.1, 0.4) * seen(300), 0);
+    /* On a phone the names stand clear of the picture, each with a line to its part. */
+    else view.put('motive', 0, 0, shown * ramp(X(SEAT), 4, 14), 0, [Math.max(6, X(SEAT - 30)), Y(AXIS + 8)]);
+    view.put('suction', X(338) + 14, Y(wide ? 110 : 60), ramp(on.suction, 0.1, 0.4) * seen(300), 0, wide ? null : [X(290), Math.max(view.top + 26, Y(70))]);
     view.put('nozzle', X(318), Y(352), (1 - ramp(p, 0.58, 0.64) * (1 - ramp(p, 0.84, 0.9))) * seen(318), 0.5, [X(318), Y(247)]);
     view.put('tube', X(560), Y(wide ? 140 : 120), seen(560) * (p > 0.2 && p < 0.6 ? 1 - ramp(p, 0.2, 0.25) * (1 - ramp(p, 0.56, 0.6)) : 1), 0.5, [X(560), Y(196)]);
     view.put('diffuser', X(790), Y(352), seen(790), 0.5, [X(790), Y(273)]);
-    view.put('out', Math.min(X(1000), view.W * (wide ? 0.9 : 0.98)), Y(AXIS), ramp(p, 0.81, 0.86) * (on.mix > 0.5 ? 1 : 0), wide ? 0.5 : 1);
+    view.put('out', Math.min(X(1000), view.W * (wide ? 0.9 : 0.98)), Y(AXIS), ramp(p, 0.81, 0.86) * (on.mix > 0.5 ? 1 : 0), 0.5, wide ? null : [Math.min(X(860), view.W - 16), Y(AXIS)]);
   }
 
   window.litScene(stage, {
     camera: [[0, 490, 196, 1060, 760, 400], [0.15, 490, 196, 1000, 720, 400], [0.25, 345, 222, 470, 300], [0.39, 365, 226, 430, 280], [0.47, 330, 176, 600, 340], [0.57, 345, 184, 560, 320], [0.66, 520, 226, 470, 290], [0.77, 600, 226, 500, 300], [0.88, 640, 212, 860, 560], [1, 570, 198, 1020, 760, 400]],
     still: [500, 208, 1120, 1000, 400],
+    strips: { above: [['suction', 'tube', 'out']], below: [['motive', 'nozzle', 'diffuser']] },
     paint: paint, step: step, draw: draw, names: names
   });
 })();

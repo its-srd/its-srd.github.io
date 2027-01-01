@@ -275,18 +275,19 @@
     const away = ramp(p, 0.58, 0.63) * (1 - ramp(p, 0.9, 0.95));
     const shown = ramp(on.water, 0.1, 0.35) * (1 - away);
     if (wide) view.put('water', Math.max(X(90), view.W * 0.1), Y(AXIS), shown * ramp(X(SEAT), view.W * 0.03, view.W * 0.08), 0);
-    /* On a phone there is no room in the pipe, so the name stands below with a line up to it. */
-    else view.put('water', 10, Y(366) + 32, shown * ramp(X(SEAT), 0, 10) * (1 - ramp(p, 0.58, 0.63)), 0, [Math.max(5, X(SEAT - 30)), Y(AXIS + 8)]);
-    view.put('gas', X(312) + 14, Y(wide ? 104 : 60), ramp(on.gas, 0.1, 0.4) * seen(280), 0);
+    /* On a phone the names stand clear of the picture, each with a line to its part. */
+    else view.put('water', 0, 0, shown * ramp(X(SEAT), 4, 14), 0, [Math.max(6, X(SEAT - 30)), Y(AXIS + 8)]);
+    view.put('gas', X(312) + 14, Y(wide ? 104 : 60), ramp(on.gas, 0.1, 0.4) * seen(280), 0, wide ? null : [X(270), Math.max(view.top + 26, Y(70))]);
     view.put('nozzle', X(290), Y(366), (1 - away) * seen(290), 0.5, [X(290), Y(247)]);
     view.put('tube', X(540), Y(wide ? 146 : 120), seen(540) * (p < 0.6 ? 1 - ramp(p, 0.17, 0.22) * (1 - ramp(p, 0.56, 0.6)) : 1), 0.5, [X(540), Y(203)]);
     view.put('diffuser', X(780), Y(354), seen(780), 0.5, [X(780), Y(273)]);
-    view.put('out', Math.min(X(1000), view.W * (wide ? 0.9 : 0.98)), Y(AXIS), ramp(p, 0.84, 0.89) * (on.mix > 0.5 ? 1 : 0), wide ? 0.5 : 1);
+    view.put('out', Math.min(X(1000), view.W * (wide ? 0.9 : 0.98)), Y(AXIS), ramp(p, 0.84, 0.89) * (on.mix > 0.5 ? 1 : 0), 0.5, wide ? null : [Math.min(X(880), view.W - 16), Y(AXIS)]);
   }
 
   window.litScene(stage, {
     camera: [[0, 490, 196, 1060, 760, 400], [0.15, 470, 200, 940, 680], [0.24, 190, 226, 520, 330], [0.37, 350, 228, 380, 250], [0.48, 320, 176, 560, 330], [0.56, 350, 190, 500, 310], [0.65, 500, 228, 330, 220], [0.77, 610, 228, 380, 240], [0.87, 800, 226, 600, 400], [1, 570, 198, 1020, 760, 400]],
     still: [500, 205, 1120, 1000, 400],
+    strips: { above: [['gas', 'tube', 'out']], below: [['water', 'nozzle', 'diffuser']] },
     paint: paint, step: step, draw: draw, names: names
   });
 })();

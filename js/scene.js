@@ -5,6 +5,8 @@
   'use strict';
 
   const TUNNEL = '10,20,27';
+  /* A phone, held either way up. */
+  const small = function () { return window.innerWidth < 860 || window.innerHeight < 500; };
   const clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   const ramp = function (v, a, b) { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const mix = function (a, b, t) { return a + (b - a) * t; };
@@ -104,21 +106,23 @@
      scene.paint    draws the still layers, called when the size changes
      scene.step     moves things on by dt seconds, given the scroll p from 0 to 1
      scene.draw     draws one frame
-     scene.names    places the names with view.put */
+     scene.names    places the names with view.put
+     scene.strips   on a phone, which names stand above and below the picture, as { above: [[...]], below: [[...], [...]] },
+                    nearest the picture first */
   window.litScene = function (stage, scene) {
     const canvas = stage && stage.querySelector('.scene__canvas');
     const ctx = canvas && canvas.getContext('2d');
     if (!ctx) return;
     const moving = document.documentElement.classList.contains('has-motion');
     const scroll = { p: moving ? 0 : 1 };
-    const view = { ctx: ctx, moving: moving, phone: window.innerWidth < 860, W: 0, H: 0, dpr: 1, s: 1, x: 0, y: 0, p: scroll.p };
+    const view = { ctx: ctx, moving: moving, phone: small(), W: 0, H: 0, top: 0, bottom: 0, dpr: 1, s: 1, x: 0, y: 0, p: scroll.p };
     let shade = null, last = 0, visible = false, wait = 0;
     const layers = [];
 
     view.sx = function (x) { return view.W / 2 + (x - view.x) * view.s; };
-    view.sy = function (y) { return view.H / 2 + (y - view.y) * view.s; };
+    view.sy = function (y) { return (view.top + view.bottom) / 2 + (y - view.y) * view.s; };
     /* Drawing in the scene's own units, or in plain screen pixels. */
-    view.world = function () { const k = view.s * view.dpr; ctx.setTransform(k, 0, 0, k, canvas.width / 2 - view.x * k, canvas.height / 2 - view.y * k); };
+    view.world = function () { const k = view.s * view.dpr; ctx.setTransform(k, 0, 0, k, canvas.width / 2 - view.x * k, (view.top + view.bottom) / 2 * view.dpr - view.y * k); };
     view.screen = function () { ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); };
     /* A still layer covering x, y, w, h, sharp enough for the closest the camera gets. */
     view.layer = function (x, y, w, h, limit) {
@@ -142,6 +146,7 @@
        mark, a fine line joins the two. side: 0 starts at x, 0.5 is centred on it, 1 ends at it. */
     view.put = function (name, x, y, alpha, side, mark) {
       const n = names[name];
+      if (view.strips) { n.ask = { el: n.el, alpha: alpha, x: mark ? mark[0] : x + (n.w = n.w || n.el.offsetWidth) * (0.5 - (side || 0)), mark: mark }; return; }
       if (!n.w) n.w = n.el.offsetWidth;
       const left = clamp(x - n.w * (side || 0), 10, view.W - n.w - 10), top = clamp(y, view.moving ? (view.phone ? 86 : 120) : 16, view.H - 16);
       n.el.style.transform = 'translate(' + left.toFixed(1) + 'px,' + top.toFixed(1) + 'px) translateY(-50%)';
@@ -157,23 +162,37 @@
       ctx.globalAlpha = 1;
     };
 
+    /* On a phone: every name into its row, clear of the picture. */
+    const arrange = window.nameRows(), ROW = 28;
+    function standNames() {
+      const rows = [], row = function (y, list) { rows.push({ y: y, names: list.map(function (k) { return names[k].ask; }).filter(Boolean) }); };
+      scene.strips.above.forEach(function (list, i) { row(view.top - 20 - i * ROW, list); });
+      scene.strips.below.forEach(function (list, i) { row(view.bottom + 18 + i * ROW, list); });
+      arrange(ctx, view.W, view.dpr, rows);
+    }
+
+    /* Between the strips there is little height, so the camera stands back until the subject fits. */
+    const least = function (c) { return Math.max(c[5] || 1, view.strips ? c[4] * 0.6 : 1); };
     function aim() {
       const c = scene.camera, w = view.phone ? 4 : 3, p = view.p = scroll.p;
       let i = 0; while (i < c.length - 2 && p > c[i + 1][0]) i++;
       const a = c[i], b = c[i + 1], t = ramp(p, a[0], b[0]), still = scene.still;
-      if (!moving && still) { view.x = still[0]; view.y = still[1]; view.s = Math.min(view.W / still[view.phone ? 3 : 2], view.H / (still[4] || 1)); return; }
+      if (!moving && still) { view.x = still[0]; view.y = still[1]; view.s = Math.min(view.W / still[view.phone ? 3 : 2], (view.bottom - view.top) / (still[4] || 1)); return; }
       view.x = mix(a[1], b[1], t); view.y = mix(a[2], b[2], t);
       /* Zoom evenly, as a lens does. */
-      view.s = Math.min(view.W / Math.exp(mix(Math.log(a[w]), Math.log(b[w]), t)), view.H / mix(a[5] || 1, b[5] || 1, t));
+      view.s = Math.min(view.W / Math.exp(mix(Math.log(a[w]), Math.log(b[w]), t)), (view.bottom - view.top) / mix(least(a), least(b), t));
       /* On a short window, the top of the subject stays below the menu. */
-      if (scene.top !== undefined) view.y -= Math.max(0, (view.phone ? 100 : 150) - view.sy(scene.top)) / view.s;
+      if (scene.top !== undefined) view.y -= Math.max(0, (view.phone ? view.top + (view.strips ? 30 : 100) : 150) - view.sy(scene.top)) / view.s;
     }
 
     function resize() {
       const box = canvas.getBoundingClientRect();
       if (!box.width || !box.height) return false;
       view.W = box.width; view.H = box.height;
-      view.phone = window.innerWidth < 860;
+      view.phone = small();
+      view.strips = view.phone && scene.strips;
+      view.top = view.strips ? (moving ? (window.innerHeight < 500 ? 52 : 86) : 4) + 32 * scene.strips.above.length : 0;
+      view.bottom = view.H - (view.strips ? 4 + ROW * scene.strips.below.length : 0);
       view.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2400000 / (view.W * view.H)));
       canvas.width = Math.round(view.W * view.dpr); canvas.height = Math.round(view.H * view.dpr);
       Object.keys(names).forEach(function (k) { names[k].w = 0; });
@@ -187,7 +206,8 @@
         g.fillStyle = stops(g.createLinearGradient(0, 0, x1, y1), list.map(function (s) { return [s[0], 'rgba(' + TUNNEL + ',' + s[1] + ')']; }));
         g.fillRect(0, 0, w, h);
       };
-      fade(0, h, scene.fade || [[0, 1], [0.1, 0.6], [0.22, 0], [0.86, 0], [0.96, 0.75], [1, 1]]);
+      if (view.strips) { const a = view.top / view.H, b = view.bottom / view.H; fade(0, h, [[0, 1], [a, 1], [a + 0.07, 0], [b - 0.08, 0], [b, 1], [1, 1]]); }
+      else fade(0, h, scene.fade || [[0, 1], [0.1, 0.6], [0.22, 0], [0.86, 0], [0.96, 0.75], [1, 1]]);
       if (view.phone) fade(w, 0, [[0, 0.5], [0.16, 0], [0.84, 0], [1, 0.5]]);
       else fade(w, 0, [[0, 0.92], [0.06, 0.4], [0.16, 0], [0.84, 0], [0.94, 0.4], [1, 0.92]]);
       return true;
@@ -203,6 +223,7 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       ctx.drawImage(shade, 0, 0);
       scene.names(view);
+      if (view.strips) standNames();
     }
     /* Arriving from elsewhere on the page: be where the scroll says at once. */
     function settle() { aim(); for (let i = 0; i < 90; i++) scene.step(0.05, scroll.p, view); }

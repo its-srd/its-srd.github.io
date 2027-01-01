@@ -34,6 +34,29 @@
     });
   });
 
+  /* On a phone the player's own buttons would cover the words in a video's cover picture, so they wait
+     until it is played. Without this script the video simply keeps its usual controls. */
+  if (window.innerWidth < 860 || window.innerHeight < 500) {
+    document.querySelectorAll('.explainer__video').forEach(function (video) {
+      const frame = document.createElement('div'), play = document.createElement('button');
+      const middle = video.dataset.phoneCover || video.classList.contains('explainer__video--tall');
+      if (video.dataset.phoneCover) { video.poster = video.dataset.phoneCover; video.style.objectFit = 'cover'; }
+      frame.className = 'explainer__frame' + (video.classList.contains('explainer__video--tall') ? ' explainer__frame--tall' : '');
+      play.type = 'button';
+      play.className = 'explainer__play' + (middle ? ' explainer__play--middle' : '');
+      play.setAttribute('aria-label', 'Play video');
+      play.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#E9A15B"/><path d="M16 12.5v15l12-7.5z" fill="#0A141B"/></svg>';
+      video.before(frame); frame.append(video, play);
+      video.controls = false;
+      const start = function () { video.controls = true; play.remove(); };
+      play.addEventListener('click', function () {
+        start(); video.tabIndex = -1; video.focus();
+        const begun = video.play(); if (begun) begun.catch(function () {});
+      });
+      video.addEventListener('play', start, { once: true });
+    });
+  }
+
   /* The nav steps aside while reading downwards, so it never sits on top of the text,
      and returns on the way back up. */
   const nav = document.querySelector('.nav');
@@ -281,7 +304,7 @@
 
   /* Formula Student: the opening photo settles slowly as the page starts to move. */
   const headPhoto = document.querySelector('.doc-head__photo');
-  if (headPhoto) {
+  if (headPhoto && !phone && window.innerHeight >= 500) {
     gsap.to(headPhoto, {
       yPercent: 5, scale: 1.06, transformOrigin: '50% 100%', ease: 'none',
       scrollTrigger: { trigger: '.doc-head--photo', start: 'top top', end: 'bottom top', scrub: true }
@@ -291,7 +314,7 @@
   /* The three events run sideways while the section is pinned. */
   const events = document.querySelector('.events');
   if (events) {
-    gsap.matchMedia().add('(min-width: 860px)', function () {
+    gsap.matchMedia().add('(min-width: 860px) and (min-height: 500px)', function () {
       const track = events.querySelector('.events__track');
       const tl = gsap.timeline({
         scrollTrigger: { trigger: events, start: 'top top', end: 'bottom bottom', scrub: follow, invalidateOnRefresh: true },
