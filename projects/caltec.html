@@ -59,32 +59,16 @@
 
 </main>
 
-<section class="stage stage--jet" aria-label="How a surface jet pump works">
+<section class="stage stage--jet stage--lit stage--water" aria-label="How a surface jet pump works">
   <div class="stage__pin">
-    <div class="jet">
-      <canvas class="jet__flow" aria-hidden="true"></canvas>
-      <svg class="jet__sketch" viewBox="0 0 1000 420" role="img" aria-labelledby="jet-title" fill="none">
-        <title id="jet-title">Generic cutaway sketch of a surface jet pump. High pressure water enters from the left and accelerates through a nozzle. Low pressure gas is drawn in from an inlet above. The two mix along a narrow mixing tube, then slow down through a widening diffuser and leave on the right.</title>
-          <path class="jet__edge draw" pathLength="1" d="M234 74V170C234 185 225 196 200 196H54" data-at="0" data-dur=".08"/>
-          <path class="jet__wall draw" pathLength="1" d="M234 74V170C234 185 225 196 200 196H54" data-at="0" data-dur=".08"/>
-          <path class="jet__edge draw" pathLength="1" d="M306 74V165C306 180 340 190 420 217H620L900 195" data-at=".01" data-dur=".12"/>
-          <path class="jet__wall draw" pathLength="1" d="M306 74V165C306 180 340 190 420 217H620L900 195" data-at=".01" data-dur=".12"/>
-          <path class="jet__edge draw" pathLength="1" d="M54 264H200C225 264 250 302 300 302C350 302 380 252 420 243H620L900 265" data-at=".01" data-dur=".12"/>
-          <path class="jet__wall draw" pathLength="1" d="M54 264H200C225 264 250 302 300 302C350 302 380 252 420 243H620L900 265" data-at=".01" data-dur=".12"/>
-          <path class="jet__nozzle draw" pathLength="1" d="M212 196C250 200 285 214 324 222V238C285 246 250 260 212 264" data-at=".07" data-dur=".06"/>
-          <rect class="jet__flange" x="40" y="172" width="16" height="116" rx="1.5" data-at=".1" data-dur=".03"/>
-          <rect class="jet__flange" x="176" y="60" width="188" height="16" rx="1.5" data-at=".1" data-dur=".03"/>
-          <rect class="jet__flange" x="898" y="168" width="16" height="124" rx="1.5" data-at=".12" data-dur=".03"/>
-          <path class="sk sk--leader" d="M305 345L305 240" data-at=".12" data-dur=".03"/>
-          <path class="sk sk--leader" d="M520 170L520 217" data-at=".12" data-dur=".03"/>
-          <path class="sk sk--leader" d="M760 290L760 256" data-at=".12" data-dur=".03"/>
-      </svg>
-      <span class="tag tag--hp" style="left:0;top:31%" data-at=".2"><i class="tag__dot tag__dot--water"></i>High pressure water</span>
-      <span class="tag" style="left:37%;top:5%" data-at=".45"><i class="tag__dot tag__dot--gas"></i>Low pressure gas</span>
-      <span class="tag tag--mid" style="left:30.5%;top:82.5%" data-at=".12">Nozzle</span>
-      <span class="tag tag--mid" style="left:52%;top:35%" data-at=".12">Mixing tube</span>
-      <span class="tag tag--mid" style="left:76%;top:69.5%" data-at=".12">Diffuser</span>
-      <span class="tag tag--end" style="right:0;top:31%" data-at=".82">Mixed flow out</span>
+    <div class="scene">
+      <canvas class="scene__canvas" role="img" aria-label="Generic cutaway sketch of a surface jet pump. High pressure water enters from the left and accelerates through a nozzle. Low pressure gas is drawn in from an inlet above. The two mix along a narrow mixing tube, then slow down through a widening diffuser and leave on the right."></canvas>
+      <span class="scene__name" data-name="water"><i class="tag__dot tag__dot--water"></i>High pressure water</span>
+      <span class="scene__name" data-name="gas"><i class="tag__dot tag__dot--gas"></i>Low pressure gas</span>
+      <span class="scene__name" data-name="nozzle">Nozzle</span>
+      <span class="scene__name" data-name="tube">Mixing tube</span>
+      <span class="scene__name" data-name="diffuser">Diffuser</span>
+      <span class="scene__name" data-name="out">Mixed flow out</span>
     </div>
     <div class="stage__steps">
       <p class="stage__step" data-from="0" data-to=".16">A surface jet pump has no moving parts. This generic sketch illustrates the operating principle and does not represent the client's geometry.</p>
@@ -142,6 +126,7 @@
 <script src="../assets/vendor/lenis.min.js"></script>
 <script src="../js/main.js"></script>
 <script src="../js/stage.js"></script>
+<script src="../js/scene.js"></script>
 <script src="../js/caltec.js"></script>
 </body>
 </html>

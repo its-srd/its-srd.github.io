@@ -125,19 +125,23 @@
 
 <div class="doc doc--photos">
   <figure class="doc-fig doc-fig--narrow">
-    <svg class="schematic" viewBox="0 0 800 220" role="img" aria-labelledby="loop-fig">
+    <svg class="schematic loop" viewBox="0 0 800 226" role="img" aria-labelledby="loop-fig">
       <title id="loop-fig">Diagram of the correlation loop: CFD prediction, build the part, measure on track, compare, tune settings, and back to the prediction.</title>
-      <g fill="none" stroke="currentColor" stroke-width="1.4">
-        <path d="M150 70H238M232 64l8 6-8 6M390 70H478M472 64l8 6-8 6"/>
-        <path d="M680 100V150H150V100M144 108l6-8 6 8" />
-      </g>
-      <text x="30" y="66" font-size="15">CFD prediction</text>
-      <text x="30" y="86">ANSYS Fluent</text>
-      <text x="252" y="66" font-size="15">Spring mounted</text>
-      <text x="252" y="86">potentiometers on the car</text>
-      <text x="492" y="66" font-size="15">Measured downforce</text>
-      <text x="492" y="86">compared with the prediction</text>
-      <text x="238" y="176">Wing flap and suspension settings tuned for each event</text>
+      <defs>
+        <radialGradient id="loop-glow"><stop offset="0" stop-color="#FFE2BE"/><stop offset=".22" stop-color="#E9A15B" stop-opacity=".7"/><stop offset="1" stop-color="#E9A15B" stop-opacity="0"/></radialGradient>
+        <linearGradient id="loop-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22384A"/><stop offset="1" stop-color="#101E29"/></linearGradient>
+      </defs>
+      <path class="loop__way" d="M106 62H680V191H106Z"/>
+      <path class="loop__trail" d="M106 62H680V191H106Z"/>
+      <g class="loop__spark"><circle r="17" fill="url(#loop-glow)"/><circle r="2.6" fill="#FFF3E2"/></g>
+      <path class="loop__heads" d="M260 56l8 6-8 6M560 56l8 6-8 6M596 185l-8 6 8 6M100 106l6-8 6 8"/>
+      <g class="loop__node"><rect x="8" y="26" width="196" height="72" rx="8"/><text class="loop__main" x="26" y="58">CFD prediction</text>
+      <text x="26" y="79">ANSYS Fluent</text></g>
+      <g class="loop__node"><rect x="268" y="26" width="236" height="72" rx="8"/><text class="loop__main" x="286" y="58">Spring mounted</text>
+      <text x="286" y="79">potentiometers on the car</text></g>
+      <g class="loop__node"><rect x="568" y="26" width="224" height="72" rx="8"/><text class="loop__main" x="586" y="58">Measured downforce</text>
+      <text x="586" y="79">compared with the prediction</text></g>
+      <g class="loop__node"><rect x="212" y="166" width="376" height="50" rx="8"/><text x="400" y="196" text-anchor="middle">Wing flap and suspension settings tuned for each event</text></g>
     </svg>
     <ol class="loop-steps">
       <li>CFD prediction in ANSYS Fluent</li>

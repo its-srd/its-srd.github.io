@@ -62,46 +62,17 @@
   </section>
 </main>
 
-    <section class="stage stage--suction" aria-label="How the suction system works">
+    <section class="stage stage--suction stage--lit" aria-label="How the suction system works">
     <div class="stage__pin">
-      <div class="suction">
-        <canvas class="suction__flow" aria-hidden="true"></canvas>
-        <svg class="suction__sketch" viewBox="0 0 1000 470" role="img" aria-labelledby="suction-title" fill="none">
-          <title id="suction-title">Side view of a road car upside down against a ceiling. Skirts and restrictor walls between the wheels seal a pocket between the underbody and the ceiling, twin fans draw air out of it, and the resulting downforce exceeds the required load.</title>
-          <path class="sk sk--ceiling" pathLength="1" d="M10 70H990" data-at="0" data-dur=".08"/>
-          <path class="sk sk--hatch" d="M20 70L32 58M42 70L54 58M64 70L76 58M86 70L98 58M108 70L120 58M130 70L142 58M152 70L164 58M174 70L186 58M196 70L208 58M218 70L230 58M240 70L252 58M262 70L274 58M284 70L296 58M306 70L318 58M328 70L340 58M350 70L362 58M372 70L384 58M394 70L406 58M416 70L428 58M438 70L450 58M460 70L472 58M482 70L494 58M504 70L516 58M526 70L538 58M548 70L560 58M570 70L582 58M592 70L604 58M614 70L626 58M636 70L648 58M658 70L670 58M680 70L692 58M702 70L714 58M724 70L736 58M746 70L758 58M768 70L780 58M790 70L802 58M812 70L824 58M834 70L846 58M856 70L868 58M878 70L890 58M900 70L912 58M922 70L934 58M944 70L956 58M966 70L978 58" data-at=".04" data-dur=".06"/>
-          <path class="sk draw" pathLength="1" d="M 80.3 156 C 70 190.4 73.4 220.5 95.8 229.1 C 156 250.6 233.4 263.5 306.5 276.4 C 353.8 306.5 396.8 336.6 439.8 346.9 C 500 358.1 568.8 358.1 620.4 343.5 C 706.4 319.4 792.4 285 861.2 272.1 C 887 267.8 908.5 263.5 921.4 254.9 C 930 233.4 925.7 190.4 917.1 164.6 C 908.5 149.1 882.7 133.6 850.2 121.6 A 75.7 75.7 0 0 1 700.2 121.6 L 299.8 121.6 A 75.7 75.7 0 0 1 149.8 121.6 C 121.6 123.3 95.8 128.5 87.2 137.1 C 82.9 143.1 81.2 149.1 80.3 156 Z" data-at=".03" data-dur=".15"/>
-          <path class="sk sk--detail draw" pathLength="1" d="M 326.3 280.7 C 366.7 309.1 405.4 330.6 444.1 338.3 C 500 347.8 568.8 347.8 616.1 334.9 C 663.4 322 706.4 304.8 733.9 291.9 L 326.3 280.7" data-at="0.120" data-dur=".05"/>
-          <path class="sk sk--detail draw" pathLength="1" d="M 474.2 341.8 L 474.2 285" data-at="0.126" data-dur=".05"/>
-          <path class="sk sk--detail draw" pathLength="1" d="M 598.9 339.2 L 598.9 288.4" data-at="0.132" data-dur=".05"/>
-          <path class="sk sk--detail draw" pathLength="1" d="M 457 285 L 457 143.1" data-at="0.138" data-dur=".05"/>
-          <path class="sk sk--detail draw" pathLength="1" d="M 607.5 288.4 L 607.5 143.1" data-at="0.144" data-dur=".05"/>
-          <path class="sk sk--detail draw" pathLength="1" d="M 302.2 143.1 L 697.8 143.1" data-at="0.150" data-dur=".05"/>
-          <path class="sk sk--detail draw" pathLength="1" d="M 300.5 273 L 295.3 156" data-at="0.156" data-dur=".05"/>
-          <path class="sk sk--detail draw" pathLength="1" d="M 87.2 207.6 C 113 214.5 138.8 217.9 164.6 223.1" data-at="0.162" data-dur=".05"/>
-          <path class="sk sk--detail draw" pathLength="1" d="M 865.5 269.5 C 887 262.6 904.2 254.9 917.1 242" data-at="0.168" data-dur=".05"/>
-          <path class="sk sk--detail draw" pathLength="1" d="M 315.1 276.4 L 295.3 291.9 L 328 295.3" data-at="0.174" data-dur=".05"/>
-          <g class="sk__wheel" data-at="0.10" data-dur=".06"><circle class="sk" cx="224.8" cy="131.9" r="61.9"/><circle class="sk sk--detail" cx="224.8" cy="131.9" r="40.4"/><circle class="sk sk--detail" cx="224.8" cy="131.9" r="11.2"/><path class="sk sk--detail" d="M236.8 131.9L263.5 131.9M228.5 143.4L236.8 168.7M215.1 139.0L193.5 154.7M215.1 124.8L193.5 109.2M228.5 120.5L236.8 95.1"/></g>
-          <g class="sk__wheel" data-at="0.12" data-dur=".06"><circle class="sk" cx="775.2" cy="131.9" r="61.9"/><circle class="sk sk--detail" cx="775.2" cy="131.9" r="40.4"/><circle class="sk sk--detail" cx="775.2" cy="131.9" r="11.2"/><path class="sk sk--detail" d="M787.2 131.9L813.9 131.9M778.9 143.4L787.2 168.7M765.5 139.0L743.9 154.7M765.5 124.8L743.9 109.2M778.9 120.5L787.2 95.1"/></g>
-          <rect class="sk__skirt" x="319.4" y="94.1" width="361.2" height="27.5" data-at=".24" data-dur=".08"/>
-          <path class="sk sk--seal draw" pathLength="1" d="M 319.4 121.6 L 319.4 94.1 L 680.6 94.1 L 680.6 121.6" data-at=".24" data-dur=".1"/>
-          <path class="sk" d="M 369.3 121.6 L 369.3 186.1 M 458.7 186.1 L 458.7 121.6" data-at=".42" data-dur=".05"/>
-          <path class="sk" d="M 541.3 121.6 L 541.3 186.1 M 630.7 186.1 L 630.7 121.6" data-at=".42" data-dur=".05"/>
-          <path class="sk sk--force draw" pathLength="1" d="M603.2 456V362" data-at=".7" data-dur=".08"/>
-          <path class="sk sk--force" d="M596.2 373L603.2 362L610.2 373" data-at=".77" data-dur=".02"/>
-          <path class="sk sk--force draw" pathLength="1" d="M396.8 362V448" data-at=".7" data-dur=".08"/>
-          <path class="sk sk--force" d="M389.8 437L396.8 448L403.8 437" data-at=".77" data-dur=".02"/>
-          <path class="sk sk--leader" d="M319.4 40L319.4 107.8" data-at=".28" data-dur=".04"/>
-          <path class="sk sk--leader" d="M500.0 40L500.0 107.8" data-at=".3" data-dur=".04"/>
-          <path class="sk sk--leader" d="M586.0 40L586.0 147.4" data-at=".46" data-dur=".04"/>
-        </svg>
-        <span class="tag tag--ceiling" style="left:1%;top:5%" data-at=".03">Ceiling</span>
-        <span class="tag tag--mid" style="left:31.9%;top:5%" data-at=".28">Restrictor walls</span>
-        <span class="tag tag--mid" style="left:50%;top:5%" data-at=".3">Skirts</span>
-        <span class="tag tag--mid tag--fans" style="left:60.6%;top:5%" data-at=".46">Twin fans</span>
-        <span class="tag tag--scale" style="left:1%;top:90%" data-at=".52"><i></i>Lower pressure</span>
-        <span class="tag tag--before" style="right:61%;top:84%" data-at=".78">34.6 kN required</span>
-        <span class="tag" style="left:61%;top:84%;margin-left:12px" data-at=".78"><u>37.9 kN</u> downforce</span>
+      <div class="scene">
+        <canvas class="scene__canvas" role="img" aria-label="Side view of a road car upside down against a ceiling. Skirts and restrictor walls between the wheels seal a pocket between the underbody and the ceiling, twin fans draw air out of it, and the resulting downforce exceeds the required load."></canvas>
+        <span class="scene__name" data-name="ceiling">Ceiling</span>
+        <span class="scene__name" data-name="walls">Restrictor walls</span>
+        <span class="scene__name" data-name="skirts">Skirts</span>
+        <span class="scene__name" data-name="fans">Twin fans</span>
+        <span class="scene__name scene__name--scale" data-name="pressure"><i></i>Lower pressure</span>
+        <span class="scene__name" data-name="required">34.6 kN required</span>
+        <span class="scene__name" data-name="downforce"><u>37.9 kN</u> downforce</span>
       </div>
       <div class="stage__steps">
         <p class="stage__step" data-from="0" data-to=".21">A modified DrivAer benchmark road car, inverted against a ceiling. The schematic is not to scale: clearances are enlarged for clarity.</p>
@@ -200,9 +171,10 @@
   </section>
 </div>
 
-    <section class="stage stage--unet" aria-label="Structure of the UNet">
+    <section class="stage stage--unet stage--lit" aria-label="Structure of the UNet">
     <div class="stage__pin">
       <div class="unet">
+        <div class="scene"><canvas class="scene__canvas" aria-hidden="true"></canvas></div>
         <svg class="unet__sketch" viewBox="0 0 1200 620" role="img" aria-labelledby="unet-title" fill="none">
           <title id="unet-title">UNet structure. A noised image at 256 by 256 passes down through convolution and max pooling stages of 128, 128, 256, 384 and 512 channels to a bottleneck, then back up through up-convolutions, with copy and concatenate connections joining matching stages, to a single channel output of predicted noise.</title>
           <image class="u-panel" href="../assets/projects/cranfield/noised-image.webp" x="2" y="40" width="88" height="88" data-at="0.000" data-dur=".04"/>
@@ -392,6 +364,7 @@
 <script src="../js/main.js"></script>
 <script src="../js/stage.js"></script>
 <script src="../js/plots.js"></script>
+<script src="../js/scene.js"></script>
 <script src="../js/cranfield.js"></script>
 </body>
 </html>

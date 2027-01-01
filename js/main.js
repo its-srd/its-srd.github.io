@@ -67,7 +67,9 @@
 
   /* Opening a folder grows a window from it over the project's first view, then hands over
      to the real page. Links with data-hero reveal that page's opening photo in its exact place. */
+  let opening = null;
   function openFolder(link, from) {
+    const mine = opening = {};
     const rect = from.getBoundingClientRect();
     const stock = getComputedStyle(from).backgroundColor;
     const heroSrc = link.dataset.hero;
@@ -93,16 +95,30 @@
     const w = window.innerWidth;
     const h = window.innerHeight;
     layer.style.clipPath = 'inset(' + Math.max(rect.top, 0) + 'px ' + (w - rect.right) + 'px ' + Math.max(h - rect.bottom, 0) + 'px ' + rect.left + 'px round 8px)';
+    /* The page behind dims, and light crosses the folder as it opens. */
+    const dim = document.createElement('div');
+    dim.className = 'folder-dim';
+    dim.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(dim);
+    const light = document.createElement('div');
+    light.className = 'folder-opening__light';
+    layer.appendChild(light);
     document.body.appendChild(layer);
     if (lenis) lenis.stop();
 
     const run = function () {
-      const tl = gsap.timeline({ onComplete: function () { window.location.href = link.href; } });
-      tl.to(layer, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.7, ease: 'power3.inOut' }, 0);
-      tl.to(clone, { opacity: 0, duration: 0.28, ease: 'power1.out' }, 0);
+      if (opening !== mine) return;
+      const tl = mine.tl = gsap.timeline({ onComplete: function () { window.location.href = link.href; } });
+      tl.to(layer, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.75, ease: 'expo.inOut' }, 0);
+      tl.to(clone, { opacity: 0, y: -26, duration: 0.34, ease: 'power2.in' }, 0);
+      tl.to(dim, { opacity: 1, duration: 0.4, ease: 'none' }, 0);
+      tl.fromTo(light, { xPercent: -70, opacity: 0 }, { xPercent: 70, duration: 0.75, ease: 'power2.inOut' }, 0);
+      tl.to(light, { opacity: 1, duration: 0.3, ease: 'none' }, 0.05);
+      tl.to(light, { opacity: 0, duration: 0.25, ease: 'none' }, 0.5);
       if (photo) {
         tl.to(layer, { backgroundColor: 'rgb(10, 20, 27)', duration: 0.38, ease: 'none' }, 0.07);
         tl.to(photo, { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, 0.09);
+        tl.fromTo(photo, { scale: 1.07 }, { scale: 1, duration: 0.66, ease: 'power3.out' }, 0.09);
       }
     };
     /* A photo that is not ready yet gets a moment to decode, without making the click feel slow. */
@@ -127,7 +143,10 @@
 
   /* Coming back from a project restores this page as it was left. */
   window.addEventListener('pageshow', function () {
-    document.querySelectorAll('.folder-opening').forEach(function (l) { l.remove(); });
+    /* Back pressed while a folder was still opening: that opening is over. */
+    if (opening && opening.tl) opening.tl.kill();
+    opening = null;
+    document.querySelectorAll('.folder-opening, .folder-dim').forEach(function (l) { l.remove(); });
     if (lenis) lenis.start();
   });
 
@@ -190,29 +209,6 @@
     });
   });
 
-  /* The contraction in Education draws in along the flow direction. */
-  const contraction = document.querySelector('.contraction__flow');
-  if (contraction) {
-    gsap.fromTo(contraction, { clipPath: 'inset(0 100% 0 0)' }, {
-      clipPath: 'inset(0 0% 0 0)', ease: 'none',
-      scrollTrigger: { trigger: contraction, start: 'top 92%', end: 'top 48%', scrub: follow }
-    });
-  }
-
-  /* The Achievements line climbs through each result, which appears as it is reached. */
-  const climb = document.querySelector('.climb');
-  if (climb) {
-    const points = climb.querySelectorAll('.climb__point');
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: climb, start: 'top 85%', end: 'top 42%', scrub: follow },
-      defaults: { ease: 'none' }
-    });
-    tl.fromTo('.climb__line', { clipPath: 'inset(-4% 100% -4% 0)' }, { clipPath: 'inset(-4% 28% -4% 0)', duration: 1 }, 0);
-    [0, 0.5, 0.86].forEach(function (at, i) {
-      tl.fromTo(points[i], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.14 }, at);
-    });
-  }
-
   /* Skills: each rule draws across and its row follows. */
   document.querySelectorAll('[data-row]').forEach(function (el) {
     gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 92%', once: true } })
@@ -253,7 +249,11 @@
       folders.forEach(function (f, i) {
         if (i === 0) return;
         const at = 0.5 + (i - 1) * 1.6;
-        tl.fromTo(f, { y: function () { return window.innerHeight; } }, { y: 0, duration: 1 }, at);
+        tl.fromTo(f, { y: function () { return window.innerHeight; }, rotationX: -7 }, { y: 0, rotationX: 0, duration: 1 }, at);
+        /* The folder underneath falls into shadow as it is covered, and the line drawing on this one is uncovered. */
+        tl.fromTo(folders[i - 1], { '--shade': 0 }, { '--shade': 0.55, duration: 0.8, ease: 'none' }, at + 0.1);
+        const sketch = f.querySelector('svg.folder__art, .folder__art svg');
+        if (sketch) tl.fromTo(sketch, { clipPath: 'inset(-6% 100% -6% -2%)' }, { clipPath: 'inset(-6% -2% -6% -2%)', duration: 0.55, ease: 'power1.inOut' }, at + 0.45);
         settled[i] = at + 1;
       });
       tl.to({}, { duration: 0.8 });
@@ -283,7 +283,7 @@
   const headPhoto = document.querySelector('.doc-head__photo');
   if (headPhoto) {
     gsap.to(headPhoto, {
-      yPercent: 5, ease: 'none',
+      yPercent: 5, scale: 1.06, transformOrigin: '50% 100%', ease: 'none',
       scrollTrigger: { trigger: '.doc-head--photo', start: 'top top', end: 'bottom top', scrub: true }
     });
   }
@@ -293,12 +293,49 @@
   if (events) {
     gsap.matchMedia().add('(min-width: 860px)', function () {
       const track = events.querySelector('.events__track');
-      gsap.timeline({
+      const tl = gsap.timeline({
         scrollTrigger: { trigger: events, start: 'top top', end: 'bottom bottom', scrub: follow, invalidateOnRefresh: true },
         defaults: { ease: 'none' }
       })
         .to(track, { x: function () { return window.innerWidth - track.scrollWidth; }, duration: 1 }, 0)
         .to('.events__progress span', { scaleX: 1, duration: 1 }, 0);
+      /* Each photo drifts inside its frame, as if seen through a window, and its result follows it in. */
+      events.querySelectorAll('.event').forEach(function (event, i) {
+        tl.fromTo(event.querySelector('img'), { scale: 1.12, xPercent: -2.9 * i }, { scale: 1.12, xPercent: 5.8 - 2.9 * i, duration: 1 }, 0);
+        if (i) tl.fromTo(event.querySelectorAll('figcaption span'), { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.16, stagger: 0.04, ease: 'power2.out' }, i * 0.5 - 0.3);
+      });
+    });
+  }
+
+  /* The wide photo settles back as it passes, and the others open like a shutter. */
+  const wide = document.querySelector('.bleed__frame img');
+  if (wide && !phone) {
+    gsap.fromTo(wide, { scale: 1.16, yPercent: -4 }, { scale: 1.02, yPercent: 1, ease: 'none', scrollTrigger: { trigger: wide.parentNode, start: 'top bottom', end: 'bottom top', scrub: follow } });
+  }
+  document.querySelectorAll('.doc-fig[data-rise] img').forEach(function (img) {
+    gsap.fromTo(img, { clipPath: 'inset(12% 9% 12% 9%)' }, {
+      clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.out', clearProps: 'clipPath',
+      scrollTrigger: { trigger: img.parentNode, start: 'top 88%', once: true }
+    });
+  });
+
+  /* The correlation loop: a light runs round it, and each step brightens as it arrives. */
+  const loop = document.querySelector('.loop');
+  if (loop) {
+    const path = loop.querySelector('.loop__way'), trail = loop.querySelector('.loop__trail'), spark = loop.querySelector('.loop__spark');
+    const nodes = loop.querySelectorAll('.loop__node'), length = path.getTotalLength(), TAIL = 90;
+    const places = [0, 280, 574, 983].map(function (v) { return v / 1406 * length; });
+    const run = { at: 0 };
+    trail.style.strokeDasharray = TAIL + ' ' + (length - TAIL);
+    gsap.to(run, {
+      at: length, duration: 9, ease: 'none', repeat: -1,
+      onUpdate: function () {
+        const p = path.getPointAtLength(run.at);
+        spark.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+        trail.style.strokeDashoffset = TAIL - run.at;
+        nodes.forEach(function (n, i) { let d = Math.abs(run.at - places[i]); d = Math.min(d, length - d); n.style.setProperty('--lit', Math.exp(-d * d / 9000).toFixed(3)); });
+      },
+      scrollTrigger: { trigger: loop, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' }
     });
   }
 
