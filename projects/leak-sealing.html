@@ -119,7 +119,7 @@
         <li>Modelled the sand as a porous zone that lets water through. The pieces stop where the hole meets the sand.</li>
         <li>Solved the water leak at 3 bar with k omega SST turbulence. The filled hole was a porous block, with its resistance taken from the Ergun formula.</li>
         <li>Used separate small models, 1 to 2.5 mm wide, to see whether the finest sizes stay in the pile or slip into the sand.</li>
-        <li>Ran most of the steps with Python and PyFluent, and sized every case to fit on a laptop.</li>
+        <li>Most of the steps were run with Python and PyFluent, and every case was sized to fit on a laptop.</li>
       </ul>
     </div>
   </div>
@@ -139,8 +139,8 @@
       <ul class="doc-list">
         <li><strong>Sand alone:</strong> in an earlier case at 0.5 bar, packed sand cut the leak from a 5 mm hole from 8.5 to 1.1 L/min. That is <u>at most 87%</u>, because real sand can wash away.</li>
         <li><strong>Water or gel:</strong> in plain water, <u>56 of 60</u> pieces of 3 mm sank away from the hole. In the gel, none sank. This test had no sand outside.</li>
-        <li><strong>The gel fills the hole by itself:</strong> the gel carried 1 mm pieces along the pipe, and the leak pulled them into the hole, where they packed against the sand. I did not place any of them in the hole. It was full with about <u>165 pieces</u> after 1 second in the model. A real hole would take longer, because the gel would slow down as it fills.</li>
-        <li><strong>Leak at 3 bar:</strong> 2.93 L/min with the hole empty, 0.96 with 1 and 0.3 mm pieces (<u>67% less</u>), 0.30 with 0.3 and 0.1 mm (<u>90% less</u>) and 0.11 with all four sizes (<u>96% less</u>). These were separate runs, to measure the leak: here I placed the filling in the hole and held it still.</li>
+        <li><strong>The gel fills the hole by itself:</strong> the gel carried 1 mm pieces along the pipe, and the leak pulled them into the hole, where they packed against the sand. None of them were placed in the hole by hand. It was full with about <u>165 pieces</u> after 1 second in the model. A real hole would take longer, because the gel would slow down as it fills.</li>
+        <li><strong>Leak at 3 bar:</strong> 2.93 L/min with the hole empty, 0.96 with 1 and 0.3 mm pieces (<u>67% less</u>), 0.30 with 0.3 and 0.1 mm (<u>90% less</u>) and 0.11 with all four sizes (<u>96% less</u>). These were separate runs, to measure the leak: here the filling was placed in the hole and held still.</li>
         <li><strong>Smallest sizes:</strong> about 1 in 4 of the 0.1 mm pieces slipped through bare sand. When they arrived together with 0.3 mm pieces, only about 3% were lost once the pile had formed.</li>
         <li><strong>Without the sand:</strong> 3 mm pieces were pushed out through the hole. In this model the seal depends on the sand staying in place.</li>
       </ul>
@@ -170,7 +170,7 @@
     <h2 class="doc-row__label">Limitations</h2>
     <div class="doc-row__body">
       <ul class="doc-list">
-        <li>The 96% assumes the filling stays where I put it. Whether the filling and the sand hold at 3 bar, and for how long, has not been shown.</li>
+        <li>The 96% assumes the filling stays where it was placed. Whether the filling and the sand hold at 3 bar, and for how long, has not been shown.</li>
         <li>The four sizes were never run together as moving pieces. The video shows 1 mm pieces only.</li>
         <li>How tightly the pieces pack changes the answer. For the four size mix, a fair range is about 90 to 97%.</li>
         <li>The gel flow does not react to the pieces, so the model cannot give a real filling time.</li>
@@ -194,7 +194,7 @@
       <ul class="doc-list">
         <li>A hole that looks full can still leak. The gaps between the pieces matter more than how many pieces are in it.</li>
         <li>A good looking number needs checking. Swapping a pile that was too tight for a more realistic one lowered two of my results.</li>
-        <li>It is worth saying exactly what the model worked out and what I set myself. In one run, the model worked out how the gel fills the hole. In the leak runs, I put the filling in myself and the model worked out how much water still got past.</li>
+        <li>It is worth saying exactly what the model worked out and what I set myself. In one run, the model worked out how the gel fills the hole. In the leak runs, the filling was put in beforehand and the model worked out how much water still got past.</li>
       </ul>
     </div>
   </div>
