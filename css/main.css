@@ -968,11 +968,6 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .flowline { display: flex; flex-wrap: wrap; gap: 10px 0; margin-bottom: 24px; font-size: var(--type-small); }
 .flowline li:not(:last-child)::after { content: ""; display: inline-block; width: 12px; height: 1px; margin: 0 8px; vertical-align: middle; background: var(--hotwire); }
 
-.poster { display: block; border-radius: 4px; overflow: hidden; filter: brightness(0.92); transition: filter var(--t-quick) ease; }
-.poster:hover, .poster:focus-visible { filter: none; }
-.poster img { display: block; width: 100%; height: auto; }
-.poster__link { margin-top: 12px; }
-
 .stage { background: var(--tunnel); padding: clamp(44px, 7vh, 72px) var(--gutter) 0; }
 .stage__steps { margin-top: 28px; max-width: 42em; }
 .stage__step + .stage__step { margin-top: 1em; }
@@ -1068,31 +1063,6 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .key--pool { background: #D08C7C; }
 .key--up { background: #7FC0A8; }
 .key--one { background: #8DB9EC; }
-
-/* Cranfield: five simulated ride heights. A plain list of pictures and readings, which the
-   scroll version stacks into one picture with live readings underneath. */
-.ride { width: 100%; max-width: calc((100svh - 330px) * 2.4175); margin: 0 auto; }
-.ride__cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 24px; }
-.ride__case img { width: 100%; height: auto; }
-.ride__text { margin-top: 10px; font-size: var(--type-small); color: var(--soft); }
-.ride__read { display: none; }
-html:not(.has-motion) .ride { max-width: none; }
-.has-motion .ride__cases { position: relative; display: block; aspect-ratio: 967 / 400; }
-.has-motion .ride__case { position: absolute; inset: 0; }
-.has-motion .ride__text { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
-.has-motion .ride__read { display: grid; gap: 10px; margin-top: clamp(16px, 3vh, 32px); }
-.ride__row {
-  display: grid;
-  grid-template-columns: 11em minmax(0, 1fr) 4.6em;
-  gap: 18px;
-  align-items: center;
-  font-size: var(--type-small);
-  color: var(--soft);
-}
-.ride__bar { position: relative; display: block; height: 6px; background: var(--plot-grid); }
-.ride__bar i { display: block; height: 100%; background: var(--smoke); transform-origin: 0 50%; }
-.ride__bar em { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--hotwire); }
-.ride__value { color: var(--smoke); text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Result charts. The lines stretch with the box, the labels are ordinary text and never shrink. */
 .plot-fig { margin-top: clamp(44px, 7vh, 72px); }
@@ -1242,7 +1212,7 @@ html:not(.has-motion) .ride { max-width: none; }
   /* Whole photos, edge to edge, rather than crops that lose the car. */
   .bleed__frame { height: auto; }
   .bleed__frame img, .event img { height: auto; aspect-ratio: auto; object-fit: fill; }
-  .nav a, .doc-foot a, .embed__note a, .poster + * a {
+  .nav a, .doc-foot a, .embed__note a {
     padding-block: 11px;
     margin-block: -11px;
   }
@@ -1277,10 +1247,7 @@ html:not(.has-motion) .ride { max-width: none; }
   .suction .tag--fans { margin-left: 8px; }
   .suction .tag--scale { top: 103% !important; }
   .stage--suction .stage__steps { margin-top: 44px; }
-  .ride__row { grid-template-columns: 1fr auto; gap: 4px 12px; }
   .spec--text div { grid-template-columns: 1fr; gap: 2px; }
-  .ride__bar { grid-column: 1 / -1; grid-row: 2; }
-  .has-motion .ride__read { gap: 16px; }
   .sk { stroke-width: 3; }
   .sk--detail, .sk--hatch, .sk--leader { stroke-width: 2; }
   .sk--ceiling { stroke-width: 4; }
@@ -1320,19 +1287,6 @@ html:not(.has-motion) .ride { max-width: none; }
   /* Section links stop below the nav, not under it. */
   .folders, .contact { scroll-margin-top: 64px; }
   .embed iframe { height: 1800px; }
-}
-
-/* A phone on its side has no room for the readings under the car, so they sit beside it. */
-@media (max-height: 499px) {
-  .has-motion .ride {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 28px;
-    align-items: center;
-    max-width: 700px;
-  }
-  .has-motion .ride__read { gap: 12px; margin-top: 0; }
-  .has-motion .stage--ride .stage__steps { margin-top: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

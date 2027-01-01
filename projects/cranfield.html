@@ -148,37 +148,11 @@
       <span class="plot__note plot__note--end" data-x=".93" style="right:8.64%;bottom:88.12%"><u>37.9 kN</u></span>
     </div>
     <p class="plot__axis">Suction, kPa</p>
-    <figcaption>Seven simulated suction levels, from the thesis poster.</figcaption>
+    <figcaption>Seven simulated suction levels.</figcaption>
   </figure>
   </section>
-</div>
 
-<section class="stage stage--ride" aria-label="How ride height changes the suction pocket">
-    <div class="stage__pin">
-      <div class="ride">
-        <ol class="ride__cases">
-          <li class="ride__case"><img src="../assets/projects/cranfield/ride/ride-10.webp" alt="" width="967" height="400" loading="lazy" decoding="async"><p class="ride__text">10 mm ride height: downforce to weight ratio about 1.96, mass flow about 11 kg/s.</p></li>
-          <li class="ride__case"><img src="../assets/projects/cranfield/ride/ride-20.webp" alt="" width="967" height="400" loading="lazy" decoding="async"><p class="ride__text">20 mm ride height: downforce to weight ratio about 1.81, mass flow about 19 kg/s.</p></li>
-          <li class="ride__case"><img src="../assets/projects/cranfield/ride/ride-30.webp" alt="" width="967" height="400" loading="lazy" decoding="async"><p class="ride__text">30 mm ride height: downforce to weight ratio about 1.65, mass flow about 26 kg/s.</p></li>
-          <li class="ride__case"><img src="../assets/projects/cranfield/ride/ride-40.webp" alt="" width="967" height="400" loading="lazy" decoding="async"><p class="ride__text">40 mm ride height: downforce to weight ratio about 1.43, mass flow about 32 kg/s.</p></li>
-          <li class="ride__case"><img src="../assets/projects/cranfield/ride/ride-50.webp" alt="" width="967" height="400" loading="lazy" decoding="async"><p class="ride__text">50 mm ride height: downforce to weight ratio about 1.25, mass flow about 38 kg/s.</p></li>
-        </ol>
-        <div class="ride__read" aria-hidden="true">
-          <div class="ride__row"><span>Ride height</span><b class="ride__bar"><i data-bar="height"></i></b><span class="ride__value" data-read="height">10 mm</span></div>
-          <div class="ride__row"><span>Downforce to weight</span><b class="ride__bar"><i data-bar="ratio"></i><em style="left:90.5%"></em></b><span class="ride__value" data-read="ratio">1.96</span></div>
-          <div class="ride__row"><span>Mass flow</span><b class="ride__bar"><i data-bar="flow"></i></b><span class="ride__value" data-read="flow">11 kg/s</span></div>
-        </div>
-      </div>
-      <div class="stage__steps">
-        <p class="stage__step" data-from="0" data-to=".3">Pressure on the underside of the car, from the Fluent cases. The orange ellipse is the suction pocket.</p>
-        <p class="stage__step" data-from=".32" data-to=".66">As ride height increases, air leaks in around the skirts and the pocket breaks up. The mark on the second bar is the target ratio of about 1.81, and 20 mm sits right on it.</p>
-        <p class="stage__step" data-from=".68" data-to="1">At 50 mm the ratio has fallen to about 1.25, below the target, while the fans have to move over three times as much air. Readings are taken from the poster chart.</p>
-      </div>
-    </div>
-</section>
-
-<div class="doc doc--even">
-  <section aria-label="Fan system, verification and poster">
+  <section aria-label="Fan system and verification">
     <div class="doc-row">
       <h2 class="doc-row__label">Fan system</h2>
       <div class="doc-row__body">
@@ -198,16 +172,6 @@
       <h2 class="doc-row__label">Verification and validation</h2>
       <div class="doc-row__body">
         <p>Before comparing design cases, I benchmarked turbulence models, performed mesh independence studies and assessed y+. Hand calculations were used to define and check the targets. The work was presented in a written technical report and a poster.</p>
-      </div>
-    </div>
-
-    <div class="doc-row">
-      <h2 class="doc-row__label">Poster</h2>
-      <div class="doc-row__body">
-        <a class="poster" href="../assets/projects/cranfield/poster.pdf">
-          <img src="../assets/projects/cranfield/poster.webp" srcset="../assets/projects/cranfield/poster-1400.webp 1400w, ../assets/projects/cranfield/poster.webp 2667w" sizes="100vw" decoding="async" alt="MSc thesis poster, Will It Stick? A Feasibility Study on Fan-powered cars to Drive Upside Down. It sets out the motivation, aim, method, fan system requirements and results: at a suction of 21 kPa the system produced about 37.9 kN, and the best configuration had a ride height of about 20 mm and a skirt clearance of about 10 mm." width="2667" height="1500" loading="lazy">
-        </a>
-        <p class="poster__link"><a href="../assets/projects/cranfield/poster.pdf">Open the full poster (PDF)</a></p>
       </div>
     </div>
   </section>
